@@ -23,19 +23,22 @@
 </style>
 </head>
 <body>
-<div class="pagina">
-
-  <header class="cabecera">
+<div class="banda"><div class="pagina" style="padding-bottom:var(--e-5)">
+  <header class="cabecera" style="margin-bottom:0">
     <p class="etiqueta-seccion">lab.aldamiz.com</p>
     <h1>Sistema de diseño</h1>
     <p>Colores, letra y piezas para todas las páginas personales de Gabi. Parte de la paleta de Chicisimo de 2019.</p>
     <p class="fecha">Creado el 8 de diciembre de 2026</p>
   </header>
+</div></div>
+<div class="pagina" style="padding-top:0">
 
   <section class="seccion">
     <h2>Cómo se usa</h2>
     <p>Cada página carga una sola hoja de estilos y usa sus clases y variables.</p>
-    <pre>&lt;link rel="stylesheet" href="/diseno/aldamiz.css"&gt;</pre>
+    <pre>&lt;link rel="stylesheet" href="https://lab.aldamiz.com/diseno/aldamiz.css"&gt;
+&lt;html lang="es" data-tema="mar"&gt;</pre>
+    <p class="secundario" style="margin-top:var(--e-3)">En un artefacto de Claude, que no carga ficheros de fuera, la hoja de estilos se copia entera dentro de la página.</p>
   </section>
 
   <section class="seccion">
@@ -70,6 +73,17 @@
   </section>
 
   <section class="seccion">
+    <h2>Temas</h2>
+    <p style="margin-bottom:var(--e-4)">La base es siempre la misma: letra, tinta, grises, fondo, tarjetas y botones. Cada tema cambia solo el acento: el título, la cifra clave y la serie principal de los gráficos.</p>
+    <div class="rejilla">
+      <div class="tarjeta" data-tema="rosa"><p class="etiqueta-seccion">rosa · por defecto</p><p class="cifra"><span class="valor destacado">Lagun</span><span class="que-es">Lagun y lo demás · #FF069C</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+      <div class="tarjeta" data-tema="mar"><p class="etiqueta-seccion">mar</p><p class="cifra"><span class="valor destacado">27 km</span><span class="que-es">Natación y deporte · #1592B8</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+      <div class="tarjeta" data-tema="salud"><p class="etiqueta-seccion">salud</p><p class="cifra"><span class="valor destacado">118/76</span><span class="que-es">Salud · #1E9E6A</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+      <div class="tarjeta" data-tema="dinero"><p class="etiqueta-seccion">dinero</p><p class="cifra"><span class="valor destacado">817k</span><span class="que-es">Dinero · #484453</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+    </div>
+  </section>
+
+  <section class="seccion">
     <h2>Letra</h2>
     <p class="secundario" style="margin-bottom:var(--e-4)">Avenir Next, la de 2019, que ya viene en el Mac y el iPhone. En otros aparatos sale Nunito Sans, muy parecida.</p>
     <div class="tarjeta escala-letra">
@@ -84,8 +98,8 @@
   </section>
 
   <section class="seccion">
-    <h2>El rosa, con medida</h2>
-    <p>Como mucho un elemento rosa por pantalla que pida atención: el círculo de un botón, la cifra que importa o la serie principal de un gráfico. Todo lo demás va en tinta y grises.</p>
+    <h2>El acento, con medida</h2>
+    <p>Como mucho un elemento del color del tema por pantalla que pida atención: el círculo de un botón, la cifra que importa o la serie principal de un gráfico. Todo lo demás va en tinta y grises.</p>
   </section>
 
   <section class="seccion">
@@ -151,6 +165,15 @@
         <div style="height:40%;background:var(--serie-4)"></div>
         <div style="height:25%;background:var(--serie-5)"></div>
       </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Pestañas, cajas y puntos</h2>
+    <div class="tarjeta" style="display:grid;gap:var(--e-4)">
+      <div class="pestanas"><button class="pestana activa">Entreno</button><button class="pestana">Nutrición</button><button class="pestana">Carrera</button></div>
+      <div class="rejilla"><div class="caja cifra"><span class="etiqueta-seccion">Semana pico</span><span class="valor">42 km</span></div><div class="caja cifra"><span class="etiqueta-seccion">Semana actual</span><span class="valor">3 km</span></div></div>
+      <p><span class="punto" style="background:var(--serie-1)"></span>SGLT1 &nbsp; <span class="punto" style="background:var(--serie-2)"></span>GLUT5</p>
     </div>
   </section>
 

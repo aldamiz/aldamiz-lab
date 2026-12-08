@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="mar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,779 +11,189 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/rande-favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/rande-icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Rande">
-<meta name="theme-color" content="#0A1628">
-<script src="/guard.js"></script>
+<meta name="theme-color" content="#F0F1F5">
 <title>Batalla de Rande - Entrenos 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script src="/guard.js"></script>
+<link rel="stylesheet" href="/diseno/aldamiz.css">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --ocean-deep: #0A1628;
-    --ocean-mid: #0F2942;
-    --ocean-light: #1A3A5C;
-    --sea-teal: #0EA5E9;
-    --sea-glow: #38BDF8;
-    --sea-soft: #BAE6FD;
-    --sea-ghost: #E0F2FE;
-    --foam: #F0F9FF;
-    --sand: #FEF3C7;
-    --sand-dark: #F59E0B;
-    --coral: #F43F5E;
-    --coral-soft: #FFE4E6;
-    --green: #10B981;
-    --green-soft: #D1FAE5;
-    --purple: #8B5CF6;
-    --white: #FFFFFF;
-    --gray-50: #F8FAFC;
-    --gray-100: #F1F5F9;
-    --gray-200: #E2E8F0;
-    --gray-300: #CBD5E1;
-    --gray-400: #94A3B8;
-    --gray-500: #64748B;
-    --gray-600: #475569;
-    --gray-700: #334155;
-    --gray-800: #1E293B;
-  }
-
+  /* Solo para esta página: maquetación de Rande sobre aldamiz.css */
   html { scroll-behavior: smooth; }
 
-  body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    background: var(--gray-50);
-    color: var(--gray-800);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+  /* Cabecera */
+  .cabecera-rande { max-width: 960px; margin: 0 auto; padding: var(--e-7) var(--e-5) var(--e-5); }
+  .cabecera-rande h1 { margin-top: var(--e-2); }
+  .cabecera-rande .rejilla { margin-top: var(--e-5); grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
 
-  .hero {
-    background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 40%, var(--ocean-light) 70%, var(--sea-teal) 100%);
-    color: white;
-    padding: 60px 24px 50px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -50%; right: -20%;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
-    border-radius: 50%;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0; height: 6px;
-    background: linear-gradient(90deg, var(--sea-teal), var(--sea-glow), var(--sand-dark), var(--coral));
-  }
-  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; text-align: center; }
-  .hero-badge {
-    display: inline-block;
-    background: rgba(255,255,255,0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 100px;
-    padding: 6px 16px;
-    font-size: 12px; font-weight: 600;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    margin-bottom: 20px; color: var(--sea-soft);
-  }
-  .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    font-weight: 900; line-height: 1.1;
-    margin-bottom: 12px; letter-spacing: -0.02em;
-  }
-  .hero h1 span { color: var(--sea-glow); }
-  .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,0.7); max-width: 600px; font-weight: 300; margin: 0 auto; }
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 16px; margin-top: 36px;
-  }
-  .hero-stat {
-    background: rgba(255,255,255,0.06);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 16px; padding: 16px 18px;
-  }
-  .hero-stat-value { font-size: 1.8rem; font-weight: 700; }
-  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 500; margin-top: 6px; letter-spacing: 0.5px; }
-
-  /* Tab Navigation */
-  .tab-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: var(--ocean-deep);
-    box-shadow: 0 4px 20px rgba(10,22,40,0.3);
-  }
-  .tab-nav-inner {
-    max-width: 900px;
-    margin: 0 auto;
-    display: flex;
-    gap: 6px;
-    padding: 10px 16px;
-  }
+  /* Pestañas */
+  .tab-nav { position: sticky; top: 0; z-index: 100; background: var(--fondo); border-bottom: 1px solid var(--gris-200); }
+  .tab-nav-inner { max-width: 960px; margin: 0 auto; display: flex; gap: var(--e-2); padding: var(--e-3) var(--e-5); }
   .tab-btn {
-    flex: 1;
-    padding: 14px 20px;
-    border: none;
-    background: rgba(255,255,255,0.06);
-    cursor: pointer;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: rgba(255,255,255,0.55);
-    transition: all 0.25s ease;
-    border-radius: 12px;
-    text-align: center;
-    letter-spacing: -0.01em;
+    flex: 1; padding: var(--e-3) var(--e-4); border: 0; border-radius: var(--r-pastilla); cursor: pointer;
+    font: 700 var(--t-s)/1.2 var(--letra); color: var(--tinta); background: var(--blanco); box-shadow: var(--sombra);
+    transition: background .15s, color .15s;
   }
-  .tab-btn:hover {
-    background: rgba(255,255,255,0.12);
-    color: rgba(255,255,255,0.85);
-  }
-  .tab-btn.active {
-    background: var(--sea-teal);
-    color: white;
-    box-shadow: 0 2px 12px rgba(14,165,233,0.4);
-  }
+  .tab-btn:hover { color: var(--tinta-fuerte); box-shadow: var(--sombra-alta); }
+  .tab-btn.active { background: var(--tinta); color: var(--blanco); box-shadow: none; }
 
-  /* Layout */
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 32px;
-  }
-  .content-wrapper {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 32px;
-  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .pagina { max-width: 960px; padding-top: var(--e-5); }
 
-  /* Sections */
-  .section {
-    background: var(--white);
-    border-radius: 20px;
-    padding: 32px;
-    margin-bottom: 24px;
-    border: 1px solid var(--gray-200);
-    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-  }
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .section-header h2 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    color: var(--ocean-deep);
-    letter-spacing: -0.02em;
-  }
+  /* Bloques */
+  .bloque { margin-bottom: var(--e-5); }
+  .section-header { display: flex; align-items: center; gap: var(--e-3); margin-bottom: var(--e-4); }
+  .section-header h2 { font-size: var(--t-xl); }
   .section-icon {
-    width: 40px; height: 40px;
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-    flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: var(--r-m); background: var(--gris-100);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
   }
-  .section-icon.blue { background: var(--sea-ghost); }
-  .section-icon.coral { background: var(--coral-soft); }
-  .section-icon.green { background: var(--green-soft); }
-  .section-icon.purple { background: rgba(139,92,246,0.1); }
+  .bloque > h2 { font-size: var(--t-xl); }
+  .bloque > .fecha { margin: var(--e-1) 0 var(--e-4); }
+  .bloque > p + .caja, .bloque > p + p { margin-top: var(--e-4); }
+  .caja { background: var(--gris-100); border-radius: var(--r-m); padding: var(--e-4) var(--e-5); font-size: var(--t-s); line-height: 1.8; }
+  .caja h3 { font-size: var(--t-s); color: var(--gris-600); margin-bottom: var(--e-2); }
+  .caja strong, .bloque strong { color: var(--tinta-fuerte); }
+  #errorBanner { margin-bottom: var(--e-4); }
 
-  /* Phase timeline (race factors, pre-race protocol) */
-  .phase-timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .phase {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 16px;
-    background: var(--gray-50);
-    border-radius: 14px;
-    transition: background 0.2s;
-  }
-  .phase:hover { background: var(--sea-ghost); }
+  /* Gráfico */
+  .chart-container { position: relative; height: 400px; }
+  .pie-grafico { margin-top: var(--e-3); }
+
+  /* Tabla de volumen */
+  .tabla td.week-cell, .tabla td.vol-cell, .tabla td.pct-cell { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tabla td.vol-cell { font-weight: 700; color: var(--tinta-fuerte); }
+  .tabla td.nota { color: var(--gris-600); font-style: italic; font-size: var(--t-xs); }
+  .tabla tr.peak-row td { background: var(--gris-100); }
+  .pct-up { color: var(--ok-texto); }
+  .pct-down { color: var(--error-texto); }
+  .vol-bar-wrap { height: 8px; min-width: 60px; background: var(--gris-200); border-radius: var(--r-pastilla); overflow: hidden; }
+  .vol-bar { height: 100%; background: var(--tinta); border-radius: var(--r-pastilla); }
+
+  /* Diagnóstico */
+  .insight-grid { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .insight { flex-direction: column; gap: var(--e-1); }
+  .insight-title { font-weight: 700; }
+  .insight-text { color: var(--tinta); }
+
+  /* Listas con marcador */
+  .phase-timeline { display: flex; flex-direction: column; gap: var(--e-2); }
+  .phase { display: flex; align-items: flex-start; gap: var(--e-4); padding: var(--e-4); background: var(--gris-100); border-radius: var(--r-m); }
   .phase-marker {
-    width: 44px; height: 44px;
-    border-radius: 12px;
+    min-width: 44px; height: 44px; padding: 0 var(--e-1); border-radius: var(--r-pastilla); flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    color: white;
-    font-weight: 800;
-    font-size: 0.8rem;
-    flex-shrink: 0;
+    background: var(--blanco); color: var(--tinta-fuerte); box-shadow: var(--sombra);
+    font-weight: 800; font-size: var(--t-xs); font-variant-numeric: tabular-nums;
   }
   .phase-content { flex: 1; min-width: 0; }
-  .phase-title {
-    font-weight: 700;
-    color: var(--ocean-deep);
-    font-size: 0.95rem;
-    margin-bottom: 4px;
-  }
-  .phase-detail {
-    font-size: 0.85rem;
-    color: var(--gray-600);
-    line-height: 1.6;
-  }
+  .phase-title { font-weight: 700; color: var(--tinta-fuerte); margin-bottom: var(--e-1); }
+  .phase-detail { font-size: var(--t-s); color: var(--tinta); }
+  .phase-vol { font-size: var(--t-xs); color: var(--gris-600); margin-top: var(--e-1); }
 
-  /* Error banner */
-  .error-banner {
-    display: none;
-    background: var(--coral-soft);
-    color: var(--coral);
-    padding: 12px 16px;
-    border-radius: 12px;
-    margin-bottom: 16px;
-    font-size: 0.85rem;
-    font-weight: 600;
-  }
-  .error-banner.show { display: block; }
+  /* Fases del entreno nutricional */
+  .fases { display: flex; align-items: stretch; gap: var(--e-2); margin-top: var(--e-4); }
+  .fases .fase { flex: 1; text-align: center; background: var(--gris-100); border-radius: var(--r-m); padding: var(--e-4) var(--e-2); align-items: center; }
+  .fases .flecha { display: flex; align-items: center; color: var(--gris-400); }
+  .fases .detalle { font-size: var(--t-xs); color: var(--gris-400); }
 
-  /* Loader */
-  .loader {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--gray-400);
-    font-size: 0.9rem;
-  }
+  /* Receta */
+  .ingredientes { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: var(--e-4); }
+  .ingredientes .cifra { background: var(--gris-100); border-radius: var(--r-m); padding: var(--e-3) var(--e-4); }
+  .ingredientes .valor { font-size: var(--t-xl); }
 
-  .tab-panel {
-    display: none;
-  }
-  .tab-panel.active {
-    display: block;
-    animation: fadeIn 0.3s ease;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  /* Avituallamientos */
+  .avit { border: 1px solid var(--gris-200); border-radius: var(--r-m); padding: var(--e-4) var(--e-5); }
+  .avit + .avit { margin-top: var(--e-3); }
+  .avit-cabecera { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-3); margin-bottom: var(--e-3); }
+  .km { background: var(--tinta); color: var(--blanco); padding: 4px 12px; border-radius: var(--r-pastilla); font-weight: 700; font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+  .hora { color: var(--gris-600); font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+  .avit-nombre { font-weight: 700; color: var(--tinta-fuerte); }
+  .avit-tipo { margin-left: auto; }
+  .avit-rejilla { display: grid; gap: var(--e-2); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .avit-item { background: var(--gris-100); border-radius: var(--r-s); padding: var(--e-3) var(--e-4); }
+  .avit-valor { font-size: var(--t-s); color: var(--tinta-fuerte); margin-top: 2px; }
+  .avit-via { font-size: var(--t-xs); color: var(--gris-600); margin-top: var(--e-1); }
+  .via { font-weight: 700; color: var(--tinta); }
+  .avit-nota { font-size: var(--t-xs); color: var(--aviso-texto); font-weight: 600; margin-top: var(--e-1); }
+  .razonamiento { margin-top: var(--e-3); font-size: var(--t-s); color: var(--gris-600); padding-left: var(--e-3); border-left: 2px solid var(--gris-300); }
 
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-    margin-bottom: 40px;
-  }
-  .kpi-card {
-    background: white;
-    border-radius: 16px;
-    padding: 24px;
-    border: 1px solid var(--gray-200);
-    transition: all 0.3s ease;
-  }
-  .kpi-card:hover {
-    border-color: var(--sea-teal);
-    box-shadow: 0 8px 24px rgba(14,165,233,0.12);
-  }
-  .kpi-label { font-size: 12px; font-weight: 600; color: var(--gray-600); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
-  .kpi-value { font-size: 2rem; font-weight: 700; color: var(--ocean-deep); margin-bottom: 4px; }
-  .kpi-change { font-size: 13px; color: var(--green); }
-  .kpi-change.negative { color: var(--coral); }
+  /* Pie */
+  .footer { text-align: center; padding: var(--e-6) var(--e-5) var(--e-8); color: var(--gris-600); font-size: var(--t-s); }
+  .footer .motto { font-weight: 700; color: var(--tinta-fuerte); margin-bottom: var(--e-1); }
 
-  .chart-container {
-    background: white;
-    border-radius: 16px;
-    padding: 24px;
-    border: 1px solid var(--gray-200);
-    margin-bottom: 40px;
-    position: relative;
-    height: 400px;
+  /* Chat */
+  .chat-fab {
+    position: fixed; bottom: var(--e-5); right: var(--e-5); width: 56px; height: 56px; border: 0; border-radius: 50%;
+    background: var(--tinta); color: var(--blanco); font-size: 24px; cursor: pointer; z-index: 9998;
+    display: flex; align-items: center; justify-content: center; box-shadow: var(--sombra-alta); transition: background .15s;
   }
-  .chart-title {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--ocean-deep);
-    margin-bottom: 24px;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    margin-bottom: 40px;
-  }
-  thead {
-    background: var(--gray-50);
-    border-bottom: 2px solid var(--gray-200);
-  }
-  th {
-    padding: 16px 20px;
-    text-align: left;
-    font-weight: 600;
-    color: var(--gray-700);
-    font-size: 13px;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-  }
-  td {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--gray-100);
-    font-size: 14px;
-  }
-  tbody tr:hover {
-    background: var(--foam);
-  }
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-  .vol-bar-wrap {
-    width: 100%;
-    height: 10px;
-    background: var(--gray-100);
-    border-radius: 5px;
-    overflow: hidden;
-  }
-  .vol-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--sea-teal), var(--ocean-deep));
-    border-radius: 5px;
-    transition: width 0.3s ease;
-  }
-  .peak-row { background: rgba(14,165,233,0.05); }
-  .week-cell { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
-  .vol-cell { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
-  .pct-cell { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; }
-  .pct-up { color: var(--green); }
-  .pct-down { color: var(--coral); }
-
-  .insight-grid, .insights-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    margin-bottom: 40px;
-  }
-  .insight-card {
-    background: white;
-    border-radius: 16px;
-    padding: 24px;
-    border: 1px solid var(--gray-200);
-  }
-  .insight-card h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: var(--ocean-deep);
-  }
-  .insight-card p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--gray-700);
-  }
-
-  .timeline-container {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin: 24px 0;
-  }
-  .timeline-item {
-    padding: 16px;
-    background: white;
-    border-left: 4px solid var(--gray-300);
-    border-radius: 8px;
-    border: 1px solid var(--gray-200);
-    border-left: 4px solid var(--gray-300);
-  }
-  .timeline-item.pre {
-    border-left-color: var(--sea-teal);
-  }
-  .timeline-item.aid {
-    border-left-color: var(--sand-dark);
-  }
-  .timeline-item-time {
-    font-weight: 700;
-    color: var(--ocean-deep);
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-  .timeline-item-content {
-    font-size: 14px;
-    color: var(--gray-700);
-  }
-
-  /* Nutrition Training Phases */
-  .summary-box {
-    background: linear-gradient(135deg, var(--sea-ghost) 0%, var(--foam) 100%);
-    border: 2px solid var(--sea-teal);
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 32px;
-  }
-  .summary-box h2 {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--ocean-deep);
-    margin-bottom: 12px;
-  }
-  .summary-box p {
-    color: var(--gray-700);
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .phases-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px;
-    margin-bottom: 40px;
-  }
-  .phase-card {
-    background: white;
-    border: 1px solid var(--gray-200);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-  }
-  .phase-card:hover {
-    border-color: var(--sea-teal);
-    box-shadow: 0 12px 32px rgba(14,165,233,0.15);
-  }
-  .phase-header {
-    background: linear-gradient(135deg, var(--sea-teal) 0%, var(--sea-glow) 100%);
-    color: white;
-    padding: 20px;
-    border-bottom: 1px solid var(--sea-glow);
-  }
-  .phase-number {
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-  .phase-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .phase-dates {
-    font-size: 13px;
-    color: rgba(255,255,255,0.8);
-    font-weight: 500;
-  }
-  .phase-body {
-    padding: 20px;
-  }
-  .phase-objective {
-    background: var(--green-soft);
-    border-left: 4px solid var(--green);
-    padding: 12px 16px;
-    border-radius: 6px;
-    margin-bottom: 16px;
-    font-size: 14px;
-    color: var(--gray-800);
-    font-weight: 500;
-  }
-  .phase-section {
-    margin-bottom: 16px;
-  }
-  .phase-section-label {
-    font-weight: 600;
-    color: var(--ocean-deep);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
-  }
-  .phase-section-content {
-    font-size: 14px;
-    color: var(--gray-700);
-    line-height: 1.6;
-  }
-
-  /* Race Day Nutrition */
-  .race-section {
-    margin-bottom: 40px;
-  }
-  .race-section h3 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--ocean-deep);
-    margin-bottom: 16px;
-  }
-
-  .timing-table {
-    width: 100%;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--gray-200);
-    margin-bottom: 24px;
-  }
-  .timing-table thead {
-    background: var(--ocean-deep);
-    color: white;
-  }
-  .timing-table th {
-    color: white;
-    font-weight: 700;
-  }
-  .timing-table tbody tr:nth-child(odd) {
-    background: var(--gray-50);
-  }
-
-  .aid-stations {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  .aid-card {
-    background: white;
-    border: 1px solid var(--gray-200);
-    border-radius: 12px;
-    padding: 16px;
-    border-top: 4px solid var(--sand-dark);
-  }
-  .aid-station-name {
-    font-weight: 700;
-    color: var(--ocean-deep);
-    font-size: 15px;
-    margin-bottom: 8px;
-  }
-  .aid-detail {
-    font-size: 13px;
-    color: var(--gray-700);
-    margin-bottom: 6px;
-    line-height: 1.5;
-  }
-
-  .inter-aid-section {
-    background: var(--coral-soft);
-    border: 1px solid var(--coral);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 24px;
-  }
-  .inter-aid-title {
-    font-weight: 700;
-    color: var(--coral);
-    margin-bottom: 12px;
-    font-size: 14px;
-  }
-  .inter-aid-content {
-    font-size: 14px;
-    color: var(--gray-800);
-    line-height: 1.6;
-  }
-
-  .footer {
-    background: var(--ocean-deep);
-    color: white;
-    padding: 60px 24px 40px;
-    margin-top: 60px;
-  }
-  .footer-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 40px;
-    margin-bottom: 40px;
-  }
-  .footer-section h4 {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    color: var(--sea-soft);
-  }
-  .footer-section p { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.7); }
-  .footer-section a { color: var(--sea-glow); text-decoration: none; transition: color 0.2s; }
-  .footer-section a:hover { color: var(--sand-dark); }
-  .footer-divider {
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 24px;
-    margin-top: 24px;
-  }
-  .footer-bottom {
-    text-align: center;
-    font-size: 12px;
-    color: rgba(255,255,255,0.6);
-  }
-
-  /* Chat Widget */
-  .chat-fab { position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px; background: linear-gradient(135deg, var(--sea-teal), var(--sea-glow)); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 9998; box-shadow: 0 4px 16px rgba(14,165,233,0.4); transition: all 0.3s ease; }
-  .chat-fab:hover { transform: scale(1.1); }
-  .chat-fab.has-chat { animation: pulse 2s infinite; }
-  @keyframes pulse { 0%, 100% { box-shadow: 0 4px 16px rgba(14,165,233,0.4); } 50% { box-shadow: 0 4px 24px rgba(14,165,233,0.8); } }
-
+  .chat-fab:hover { background: var(--tinta-fuerte); }
   .chat-panel {
-    position: fixed;
-    bottom: 88px; right: 24px;
-    width: 100%; max-width: 400px;
-    height: 500px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-    z-index: 9999;
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
+    position: fixed; bottom: 92px; right: var(--e-5); width: 100%; max-width: 400px; height: 500px;
+    background: var(--blanco); border-radius: var(--r-m); box-shadow: var(--sombra-alta); z-index: 9999;
+    display: none; flex-direction: column; overflow: hidden;
   }
   .chat-panel.open { display: flex; }
-
-  .chat-header {
-    background: linear-gradient(135deg, var(--sea-teal), var(--sea-glow));
-    color: white;
-    padding: 20px;
-    font-weight: 700;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .chat-header { background: var(--tinta-fuerte); color: var(--blanco); padding: var(--e-4) var(--e-5); display: flex; justify-content: space-between; align-items: center; }
+  .chat-header-title { font-weight: 700; }
+  .chat-header-sub { font-size: var(--t-xs); color: var(--gris-300); }
+  .chat-header-close { background: rgba(255,255,255,.12); border: 0; color: var(--blanco); width: 32px; height: 32px; border-radius: var(--r-s); cursor: pointer; }
+  .chat-key-prompt { padding: var(--e-5); display: flex; flex-direction: column; gap: var(--e-3); font-size: var(--t-s); }
+  .chat-key-note { font-size: var(--t-xs); color: var(--gris-600); }
+  .chat-key-prompt input, #chatInput {
+    font: var(--t-s) var(--letra); color: var(--tinta-fuerte); padding: 10px var(--e-3);
+    border: 1px solid var(--gris-300); border-radius: var(--r-s); background: var(--blanco);
   }
-  .chat-header-close {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    color: white;
-    width: 32px; height: 32px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-  }
-
-  .chat-key-prompt {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .chat-key-prompt input {
-    padding: 10px 12px;
-    border: 1px solid var(--gray-300);
-    border-radius: 6px;
-    font-size: 13px;
-    font-family: 'JetBrains Mono';
-  }
-  .chat-key-prompt button {
-    padding: 10px;
-    background: var(--sea-teal);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 13px;
-  }
-
-  .chat-body {
-    display: none;
-    flex-direction: column;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-  }
+  .chat-key-prompt input:focus, #chatInput:focus { outline: none; border-color: var(--rosa); box-shadow: 0 0 0 3px var(--rosa-suave); }
+  .chat-key-prompt button { align-self: flex-start; }
+  .chat-body { display: none; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
   .chat-body.show { display: flex; }
+  #chatMessages { flex: 1; min-height: 0; overflow-y: auto; padding: var(--e-4); display: flex; flex-direction: column; gap: var(--e-3); }
+  .chat-msg { padding: 10px 14px; border-radius: var(--r-m); font-size: var(--t-s); max-width: 85%; word-wrap: break-word; }
+  .chat-msg.user { background: var(--tinta); color: var(--blanco); align-self: flex-end; }
+  .chat-msg.assistant { background: var(--gris-100); color: var(--tinta-fuerte); align-self: flex-start; }
+  .chat-input-area { display: flex; gap: var(--e-2); padding: var(--e-3) var(--e-4); border-top: 1px solid var(--gris-200); }
+  #chatInput { flex: 1; }
+  #chatSendBtn { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--tinta); color: var(--blanco); font-size: 18px; cursor: pointer; }
+  #chatSendBtn:disabled { opacity: .6; cursor: not-allowed; }
 
-  #chatMessages {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  @media (max-width: 600px) {
+    .cabecera-rande { padding: var(--e-6) var(--e-4) var(--e-4); }
+    .cabecera-rande .rejilla { grid-template-columns: repeat(3, 1fr); gap: var(--e-2); }
+    .cabecera-rande .cifra .valor { font-size: var(--t-xl); }
+    .tab-nav-inner { padding: var(--e-2) var(--e-3); gap: var(--e-1); }
+    .tab-btn { padding: var(--e-2) var(--e-2); font-size: var(--t-xs); border-radius: var(--r-m); }
+    .chart-container { height: 300px; }
+    .phase { padding: var(--e-3); gap: var(--e-3); }
+    .phase-marker { min-width: 40px; height: 40px; }
+    .avit { padding: var(--e-4); }
+    .avit-tipo { margin-left: 0; }
+    .fases .fase .valor { font-size: var(--t-l); }
+    .chat-panel { max-width: calc(100% - 32px); right: var(--e-4); }
   }
-  .chat-msg {
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.5;
-    max-width: 85%;
-    word-wrap: break-word;
-  }
-  .chat-msg.user {
-    background: var(--sea-teal);
-    color: white;
-    align-self: flex-end;
-  }
-  .chat-msg.assistant {
-    background: var(--gray-100);
-    color: var(--gray-800);
-    align-self: flex-start;
-  }
-  .chat-msg.typing::after {
-    content: '&#9679;&#9679;&#9679;';
-    animation: typing 1.4s infinite;
-  }
-  @keyframes typing { 0%, 60%, 100% { opacity: 0; } 20% { opacity: 1; } }
-
-  .chat-input-area {
-    display: flex;
-    gap: 8px;
-    padding: 12px 16px;
-    border-top: 1px solid var(--gray-200);
-    background: white;
-  }
-  #chatInput {
-    flex: 1;
-    padding: 10px 12px;
-    border: 1px solid var(--gray-300);
-    border-radius: 6px;
-    font-size: 13px;
-    resize: none;
-    font-family: 'Inter';
-  }
-  #chatSendBtn {
-    width: 36px; height: 36px;
-    background: var(--sea-teal);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 18px;
-  }
-  #chatSendBtn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-  @media (max-width: 768px) {
-    .hero { padding: 40px 16px 30px; }
-    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
-    .container, .content-wrapper { padding: 24px 16px; }
-    .section { padding: 20px; border-radius: 16px; }
-    .chat-panel { max-width: calc(100% - 32px); }
-    .tab-btn { padding: 12px 10px; font-size: 12px; }
-    .tab-nav-inner { padding: 8px 10px; gap: 4px; }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .phase { padding: 12px; }
-    .phase-marker { width: 36px; height: 36px; font-size: 0.7rem; }
-  }
+  .cabecera-rande { padding-bottom: var(--e-6) !important; }
+  @media (max-width: 600px) { .banda-rande h1 { font-size: 30px; } }
+  .cabecera-rande .sub { color: var(--gris-600); margin-top: var(--e-2); max-width: 640px; }
+  .section-header h3 { font-size: var(--t-l); }
+  .separado { margin-top: var(--e-4); }
+  .separado-abajo { margin-bottom: var(--e-4); }
+  #kpiGrid .tarjeta { background: var(--gris-100); box-shadow: none; border: 0; }
+  .bloque .tabla { box-shadow: none; }
 </style>
 <link rel="stylesheet" href="/chat-widget.css">
 </head>
 <body>
 
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">BATALLA DE RANDE</div>
-    <h1>Traves&#237;a de <span>27 km</span> en aguas abiertas</h1>
-    <p class="hero-sub">Desde las Islas C&#237;es hasta la Isla de San Sim&#243;n (Galicia). Monitoreo completo de tu preparaci&#243;n: volumen de entrenamiento, nutrici&#243;n en agua y plan de carrera.</p>
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <div class="hero-stat-value">27</div>
-        <div class="hero-stat-label">Km de distancia</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-value">9:30h</div>
-        <div class="hero-stat-label">L&#237;mite de tiempo</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-value">15&#176;C</div>
-        <div class="hero-stat-label">Temp. agua estimada</div>
-      </div>
-    </div>
+<div class="banda banda-rande"><header class="cabecera-rande">
+  <p class="etiqueta-seccion">BATALLA DE RANDE</p>
+  <h1>Traves&#237;a de <span class="destacado">27 km</span> en aguas abiertas</h1>
+  <p class="sub">Desde las Islas C&#237;es hasta la Isla de San Sim&#243;n (Galicia). Monitoreo completo de tu preparaci&#243;n: volumen de entrenamiento, nutrici&#243;n en agua y plan de carrera.</p>
+  <div class="rejilla">
+    <div class="tarjeta cifra"><span class="valor">27</span><span class="que-es">Km de distancia</span></div>
+    <div class="tarjeta cifra"><span class="valor">9:30h</span><span class="que-es">L&#237;mite de tiempo</span></div>
+    <div class="tarjeta cifra"><span class="valor">15&#176;C</span><span class="que-es">Temp. agua estimada</span></div>
   </div>
-</section>
+</header></div>
 
 <!-- Tab Navigation -->
 <nav class="tab-nav">
@@ -796,38 +206,38 @@
 
 <!-- TAB 1: ENTRENO DE NADO -->
 <div id="tab-nado" class="tab-panel active">
-<div class="container">
-  <div class="error-banner" id="errorBanner"></div>
+<div class="pagina">
+  <div class="aviso aviso-error" id="errorBanner" style="display:none"></div>
 
   <!-- KPIs -->
-  <div class="section">
+  <div class="tarjeta bloque">
     <div class="section-header">
-      <div class="section-icon blue">&#128202;</div>
+      <div class="section-icon">&#128202;</div>
       <h2 id="kpiTitle">Resumen de preparaci&#243;n</h2>
     </div>
-    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="rejilla" id="kpiGrid"></div>
   </div>
 
   <!-- Chart -->
-  <div class="section">
+  <div class="tarjeta bloque">
     <div class="section-header">
-      <div class="section-icon blue">&#127754;</div>
+      <div class="section-icon">&#127754;</div>
       <h2>Volumen semanal (km)</h2>
     </div>
     <div class="chart-container">
       <canvas id="volChart"></canvas>
     </div>
-    <p style="font-size:0.78rem; color:var(--gray-400); margin-top:8px;">La l&#237;nea roja punteada marca los 27 km de la prueba. Las barras <span style="color:var(--sand-dark);font-weight:600;">naranjas</span> son semanas con viaje o compromiso.</p>
+    <p class="secundario pie-grafico">La l&#237;nea gris punteada marca los 27 km de la prueba. Las barras claras son semanas con viaje o compromiso.</p>
   </div>
 
   <!-- Datos completos -->
-  <div class="section">
+  <div class="tarjeta bloque">
     <div class="section-header">
-      <div class="section-icon blue">&#128203;</div>
+      <div class="section-icon">&#128203;</div>
       <h2>Datos completos de volumen</h2>
     </div>
-    <div style="overflow-x:auto;">
-      <table class="data-table" id="dataTable">
+    <div class="envoltorio-tabla">
+      <table class="tabla" id="dataTable">
         <thead>
           <tr>
             <th>Semana</th>
@@ -843,33 +253,33 @@
   </div>
 
   <!-- Diagn&#243;stico -->
-  <div class="section">
+  <div class="tarjeta bloque">
     <div class="section-header">
-      <div class="section-icon coral">&#128269;</div>
+      <div class="section-icon">&#128269;</div>
       <h2>Diagn&#243;stico: &#191;D&#243;nde est&#225;s hoy?</h2>
     </div>
     <div class="insight-grid" id="insights"></div>
   </div>
 
   <!-- Factores clave -->
-  <div class="section">
+  <div class="tarjeta bloque">
     <div class="section-header">
-      <div class="section-icon purple">&#127919;</div>
+      <div class="section-icon">&#127919;</div>
       <h2>Lo que te va a ganar (o perder) la carrera</h2>
     </div>
     <div class="phase-timeline">
-      <div class="phase"><div class="phase-marker" style="background:var(--coral);">1&#176;</div><div class="phase-content"><div class="phase-title">Econom&#237;a de brazada</div><div class="phase-detail">A 1:53/100m durante 8+ horas, cada ineficiencia se multiplica por ~14.000 brazadas. DPS estable, codo alto, no luchar contra el agua. Factor #1.</div></div></div>
-      <div class="phase"><div class="phase-marker" style="background:var(--sand-dark);">2&#176;</div><div class="phase-content"><div class="phase-title">Estrategia energ&#233;tica</div><div class="phase-detail">No es una prueba de velocidad, es una prueba de gluc&#243;geno. Metabolismo aer&#243;bico puro (Z2-Z3 bajo). Los avituallamientos son tu lifeline.</div></div></div>
-      <div class="phase"><div class="phase-marker" style="background:var(--sea-teal);">3&#176;</div><div class="phase-content"><div class="phase-title">Gesti&#243;n del ritmo</div><div class="phase-detail">Salir demasiado fuerte = error cl&#225;sico. Z2 alto / Z3 bajo constante. Los primeros 10 km deber&#237;an sentirse "demasiado f&#225;ciles".</div></div></div>
-      <div class="phase"><div class="phase-marker" style="background:var(--green);">4&#176;</div><div class="phase-content"><div class="phase-title">Resistencia estructural</div><div class="phase-detail">Hombros, esc&#225;pula, core. 8+ horas de carga repetitiva. Prevenci&#243;n > tratamiento.</div></div></div>
-      <div class="phase"><div class="phase-marker" style="background:var(--purple);">5&#176;</div><div class="phase-content"><div class="phase-title">13&#8211;15&#176;C + mental</div><div class="phase-detail">Agua fr&#237;a = p&#233;rdida progresiva de calor. Con neopreno mejoras flotabilidad pero cambia mec&#225;nica. Y 8+ horas de monoton&#237;a + fatiga.</div></div></div>
+      <div class="phase"><div class="phase-marker">1&#176;</div><div class="phase-content"><div class="phase-title">Econom&#237;a de brazada</div><div class="phase-detail">A 1:53/100m durante 8+ horas, cada ineficiencia se multiplica por ~14.000 brazadas. DPS estable, codo alto, no luchar contra el agua. Factor #1.</div></div></div>
+      <div class="phase"><div class="phase-marker">2&#176;</div><div class="phase-content"><div class="phase-title">Estrategia energ&#233;tica</div><div class="phase-detail">No es una prueba de velocidad, es una prueba de gluc&#243;geno. Metabolismo aer&#243;bico puro (Z2-Z3 bajo). Los avituallamientos son tu lifeline.</div></div></div>
+      <div class="phase"><div class="phase-marker">3&#176;</div><div class="phase-content"><div class="phase-title">Gesti&#243;n del ritmo</div><div class="phase-detail">Salir demasiado fuerte = error cl&#225;sico. Z2 alto / Z3 bajo constante. Los primeros 10 km deber&#237;an sentirse "demasiado f&#225;ciles".</div></div></div>
+      <div class="phase"><div class="phase-marker">4&#176;</div><div class="phase-content"><div class="phase-title">Resistencia estructural</div><div class="phase-detail">Hombros, esc&#225;pula, core. 8+ horas de carga repetitiva. Prevenci&#243;n > tratamiento.</div></div></div>
+      <div class="phase"><div class="phase-marker">5&#176;</div><div class="phase-content"><div class="phase-title">13&#8211;15&#176;C + mental</div><div class="phase-detail">Agua fr&#237;a = p&#233;rdida progresiva de calor. Con neopreno mejoras flotabilidad pero cambia mec&#225;nica. Y 8+ horas de monoton&#237;a + fatiga.</div></div></div>
     </div>
   </div>
 
   <!-- Fases (auto-generated) -->
-  <div class="section">
+  <div class="tarjeta bloque">
     <div class="section-header">
-      <div class="section-icon green">&#128200;</div>
+      <div class="section-icon">&#128200;</div>
       <h2>Fases de tu preparaci&#243;n</h2>
     </div>
     <div class="phase-timeline" id="phases"></div>
@@ -879,46 +289,31 @@
 
 <!-- TAB 2: ENTRENO NUTRICIONAL -->
 <div id="tab-nutrition" class="tab-panel">
-  <div class="container">
+  <div class="pagina">
     <!-- Summary -->
-    <div class="section" style="background:linear-gradient(135deg, var(--sea-ghost), var(--foam)); border-color:var(--sea-soft);">
+    <div class="tarjeta bloque">
       <div class="section-header">
-        <div class="section-icon blue">&#127818;</div>
+        <div class="section-icon">&#127818;</div>
         <h2>Entreno Nutricional &#8212; Adaptaci&#243;n Intestinal</h2>
       </div>
-      <p style="font-size:0.95rem; color:var(--gray-700); margin-bottom:16px;">Objetivo: entrenar el intestino para sostener energ&#237;a durante 9:30 horas en agua a 15&#176;C, activando los transportadores <strong>SGLT1</strong> (glucosa/maltodextrina) y <strong>GLUT5</strong> (fructosa).</p>
-      <div style="display:flex; align-items:stretch; gap:0; margin-top:4px; background:var(--gray-50); border-radius:14px; overflow:hidden;">
-        <div style="flex:1; text-align:center; padding:18px 12px; background:var(--green-soft);">
-          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--green); letter-spacing:0.5px; margin-bottom:6px;">Fase 1 &#183; 4 sem</div>
-          <div style="font-size:1.6rem; font-weight:800; color:var(--green);">60&#8211;70</div>
-          <div style="font-size:0.75rem; color:var(--gray-500);">g CHO/h</div>
-          <div style="font-size:0.72rem; color:var(--gray-400); margin-top:4px;">ratio 3:1</div>
-        </div>
-        <div style="display:flex; align-items:center; padding:0 4px; color:var(--gray-300); font-size:1.2rem;">&#8594;</div>
-        <div style="flex:1; text-align:center; padding:18px 12px; background:var(--sand);">
-          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--sand-dark); letter-spacing:0.5px; margin-bottom:6px;">Fase 2 &#183; 5 sem</div>
-          <div style="font-size:1.6rem; font-weight:800; color:var(--sand-dark);">80&#8211;90</div>
-          <div style="font-size:0.75rem; color:var(--gray-500);">g CHO/h</div>
-          <div style="font-size:0.72rem; color:var(--gray-400); margin-top:4px;">ratio 2.5:1</div>
-        </div>
-        <div style="display:flex; align-items:center; padding:0 4px; color:var(--gray-300); font-size:1.2rem;">&#8594;</div>
-        <div style="flex:1; text-align:center; padding:18px 12px; background:var(--coral-soft);">
-          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--coral); letter-spacing:0.5px; margin-bottom:6px;">Fase 3 &#183; 6 sem</div>
-          <div style="font-size:1.6rem; font-weight:800; color:var(--coral);">105</div>
-          <div style="font-size:0.75rem; color:var(--gray-500);">g CHO/h</div>
-          <div style="font-size:0.72rem; color:var(--gray-400); margin-top:4px;">ratio 2:1</div>
-        </div>
+      <p>Objetivo: entrenar el intestino para sostener energ&#237;a durante 9:30 horas en agua a 15&#176;C, activando los transportadores <strong>SGLT1</strong> (glucosa/maltodextrina) y <strong>GLUT5</strong> (fructosa).</p>
+      <div class="fases">
+        <div class="fase cifra"><span class="etiqueta-seccion">Fase 1 &#183; 4 sem</span><span class="valor">60&#8211;70</span><span class="que-es">g CHO/h</span><span class="detalle">ratio 3:1</span></div>
+        <div class="flecha">&#8594;</div>
+        <div class="fase cifra"><span class="etiqueta-seccion">Fase 2 &#183; 5 sem</span><span class="valor">80&#8211;90</span><span class="que-es">g CHO/h</span><span class="detalle">ratio 2.5:1</span></div>
+        <div class="flecha">&#8594;</div>
+        <div class="fase cifra"><span class="etiqueta-seccion">Fase 3 &#183; 6 sem</span><span class="valor">105</span><span class="que-es">g CHO/h</span><span class="detalle">ratio 2:1</span></div>
       </div>
     </div>
 
     <!-- Phase 1 -->
-    <div class="section" style="border-left:4px solid var(--green); padding-left:32px;">
-      <h2 style="color:var(--green); margin-bottom:4px;">Fase 1 &#183; Adaptaci&#243;n intestinal (3:1)</h2>
-      <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:16px;">16 de marzo de 2026 &#183; 4 semanas</p>
-      <p style="font-size:0.9rem; color:var(--gray-700); margin-bottom:16px;">Objetivo: entrenar el intestino para absorber CHO durante ejercicio sin molestias con <strong>60&#8211;70 g CHO/h</strong> y 300&#8211;400 mg sodio/hora, activando SGLT1 y GLUT5.</p>
-      <div style="background:var(--gray-50); border-radius:14px; padding:20px;">
-        <h3 style="font-size:0.85rem; font-weight:700; color:var(--gray-600); margin-bottom:12px;">Protocolo por sesi&#243;n</h3>
-        <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.8;">
+    <div class="tarjeta bloque">
+      <h2>Fase 1 &#183; Adaptaci&#243;n intestinal (3:1)</h2>
+      <p class="fecha">16 de marzo de 2026 &#183; 4 semanas</p>
+      <p>Objetivo: entrenar el intestino para absorber CHO durante ejercicio sin molestias con <strong>60&#8211;70 g CHO/h</strong> y 300&#8211;400 mg sodio/hora, activando SGLT1 y GLUT5.</p>
+      <div class="caja separado">
+        <h3>Protocolo por sesi&#243;n</h3>
+        <p>
           <strong>Frecuencia:</strong> 1&#8211;2 sesiones con nutrici&#243;n/semana<br>
           <strong>45 min antes:</strong> 40 g mezcla en 500 ml agua (llegar con glucosa disponible)<br>
           <strong>Durante entreno &#8805;90 min:</strong> 60 g mezcla en 500 ml agua, beber cada 15&#8211;20 min<br>
@@ -929,42 +324,42 @@
     </div>
 
     <!-- Mezcla Fase 1 &#8212; secci&#243;n separada -->
-    <div class="section" style="background:var(--foam); border:1px dashed var(--sea-soft);">
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
-        <span style="font-size:1.1rem;">&#129514;</span>
-        <h3 style="font-size:1rem; font-weight:800; color:var(--ocean-deep);">Receta de mezcla &#8212; Fase 1 (3:1)</h3>
+    <div class="tarjeta bloque">
+      <div class="section-header">
+        <div class="section-icon">&#129514;</div>
+        <h3>Receta de mezcla &#8212; Fase 1 (3:1)</h3>
       </div>
-      <p style="font-size:0.82rem; color:var(--gray-500); margin-bottom:16px;">Batch de 600 g de carbohidratos para preparar e ir usando durante las 4 semanas de esta fase. Se diluye en agua seg&#250;n el protocolo de cada sesi&#243;n.</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-        <div style="background:white; padding:12px; border-radius:10px; border:1px solid var(--gray-200);"><div style="font-size:0.72rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Maltodextrina</div><div style="font-size:1.1rem; font-weight:800;">300 g</div><div style="font-size:0.75rem; color:var(--sea-teal);">&#8594; SGLT1</div></div>
-        <div style="background:white; padding:12px; border-radius:10px; border:1px solid var(--gray-200);"><div style="font-size:0.72rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Cluster Dextrin</div><div style="font-size:1.1rem; font-weight:800;">150 g</div><div style="font-size:0.75rem; color:var(--sea-teal);">&#8594; SGLT1</div></div>
-        <div style="background:white; padding:12px; border-radius:10px; border:1px solid var(--gray-200);"><div style="font-size:0.72rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Fructosa</div><div style="font-size:1.1rem; font-weight:800;">150 g</div><div style="font-size:0.75rem; color:var(--purple);">&#8594; GLUT5</div></div>
+      <p class="secundario">Batch de 600 g de carbohidratos para preparar e ir usando durante las 4 semanas de esta fase. Se diluye en agua seg&#250;n el protocolo de cada sesi&#243;n.</p>
+      <div class="ingredientes">
+        <div class="cifra"><span class="etiqueta-seccion">Maltodextrina</span><span class="valor">300 g</span><span class="que-es">&#8594; SGLT1</span></div>
+        <div class="cifra"><span class="etiqueta-seccion">Cluster Dextrin</span><span class="valor">150 g</span><span class="que-es">&#8594; SGLT1</span></div>
+        <div class="cifra"><span class="etiqueta-seccion">Fructosa</span><span class="valor">150 g</span><span class="que-es">&#8594; GLUT5</span></div>
       </div>
-      <p style="font-size:0.82rem; color:var(--gray-500); margin-top:12px;">+ 25 g Evolytes (electrolitos) + 60 g &#225;cido c&#237;trico (sabor)</p>
+      <p class="secundario separado">+ 25 g Evolytes (electrolitos) + 60 g &#225;cido c&#237;trico (sabor)</p>
     </div>
 
     <!-- Phase 2 -->
-    <div class="section" style="border-left:4px solid var(--sand-dark); padding-left:32px;">
-      <h2 style="color:var(--sand-dark); margin-bottom:4px;">Fase 2 &#183; Alta absorci&#243;n (2.5:1)</h2>
-      <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:16px;">13 de abril de 2026 &#183; 5 semanas</p>
-      <p style="font-size:0.9rem; color:var(--gray-700); margin-bottom:16px;">Objetivo: entrenar capacidad intestinal m&#225;xima, tolerancia a bebidas m&#225;s concentradas y estabilidad energ&#233;tica larga &#8212; <strong>80&#8211;90 g CHO/h</strong>.</p>
-      <div style="background:var(--gray-50); border-radius:14px; padding:20px;">
-        <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.8;">
+    <div class="tarjeta bloque">
+      <h2>Fase 2 &#183; Alta absorci&#243;n (2.5:1)</h2>
+      <p class="fecha">13 de abril de 2026 &#183; 5 semanas</p>
+      <p>Objetivo: entrenar capacidad intestinal m&#225;xima, tolerancia a bebidas m&#225;s concentradas y estabilidad energ&#233;tica larga &#8212; <strong>80&#8211;90 g CHO/h</strong>.</p>
+      <div class="caja separado">
+        <p>
           <strong>Mezcla:</strong> ~2.5:1 (m&#225;s fructosa &#8594; m&#225;s absorci&#243;n total)<br>
           <strong>Pre-entreno:</strong> 500 ml + 45 g mezcla<br>
           <strong>Durante entreno:</strong> 500 ml + 80&#8211;90 g mezcla<br>
-          <span style="font-size:0.82rem; color:var(--gray-500);">Riesgo de aumentar el rebote gluc&#233;mico si se eleva la dosis pre-entreno, y de reducir el est&#237;mulo de absorber durante el ejercicio.</span>
+          <span class="secundario">Riesgo de aumentar el rebote gluc&#233;mico si se eleva la dosis pre-entreno, y de reducir el est&#237;mulo de absorber durante el ejercicio.</span>
         </p>
       </div>
     </div>
 
     <!-- Phase 3 -->
-    <div class="section" style="border-left:4px solid var(--coral); padding-left:32px;">
-      <h2 style="color:var(--coral); margin-bottom:4px;">Fase 3 &#183; Simulaci&#243;n Rande (2:1)</h2>
-      <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:16px;">11 de mayo de 2026 &#183; 6 semanas</p>
-      <p style="font-size:0.9rem; color:var(--gray-700); margin-bottom:16px;">Objetivo: reproducir exactamente las condiciones de carrera con <strong>105 g CHO/h</strong>.</p>
-      <div style="background:var(--gray-50); border-radius:14px; padding:20px;">
-        <p style="font-size:0.88rem; color:var(--gray-700); line-height:1.8;">
+    <div class="tarjeta bloque">
+      <h2>Fase 3 &#183; Simulaci&#243;n Rande (2:1)</h2>
+      <p class="fecha">11 de mayo de 2026 &#183; 6 semanas</p>
+      <p>Objetivo: reproducir exactamente las condiciones de carrera con <strong>105 g CHO/h</strong>.</p>
+      <div class="caja separado">
+        <p>
           <strong>Mezcla:</strong> ~2:1 glucosa : fructosa<br>
           <strong>Pre-entreno:</strong> 500 ml + 50 g mezcla<br>
           <strong>Durante entreno:</strong> 500 ml + 105 g mezcla
@@ -976,159 +371,159 @@
 
 <!-- TAB 3: PLAN NUTRICIONAL EN CARRERA -->
 <div id="tab-race-nutrition" class="tab-panel">
-  <div class="container">
-    <div class="section" style="background:linear-gradient(135deg, var(--sea-ghost), var(--foam)); border-color:var(--sea-soft);">
+  <div class="pagina">
+    <div class="tarjeta bloque">
       <div class="section-header">
-        <div class="section-icon blue">&#9889;</div>
+        <div class="section-icon">&#9889;</div>
         <h2>Plan Nutricional en Carrera &#8212; Rande 2026</h2>
       </div>
-      <p style="font-size:0.9rem; color:var(--gray-600);">Gabi &#183; v2025-06-04 &#183; Protocolo completo de nutrici&#243;n para los 27 km con 7 avituallamientos en boya.</p>
+      <p class="secundario">Gabi &#183; v2025-06-04 &#183; Protocolo completo de nutrici&#243;n para los 27 km con 7 avituallamientos en boya.</p>
     </div>
 
     <!-- PRE-RACE -->
-    <div class="section">
-      <div class="section-header"><div class="section-icon green">&#127869;&#65039;</div><h2>Protocolo Pre-Carrera</h2></div>
+    <div class="tarjeta bloque">
+      <div class="section-header"><div class="section-icon">&#127869;&#65039;</div><h2>Protocolo Pre-Carrera</h2></div>
       <div class="phase-timeline">
-        <div class="phase"><div class="phase-marker" style="background:var(--gray-400);">-48h</div><div class="phase-content"><div class="phase-title">Dos d&#237;as previos</div><div class="phase-detail">Much&#237;simo carbohidrato (arroz y pasta), algo de prote&#237;na, nada de fibra ni grasa para no entorpecer la digesti&#243;n.</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--sea-teal);">-3h</div><div class="phase-content"><div class="phase-title">Desayuno: 120 g CHO</div><div class="phase-detail">Pan blanco + mermelada. CHO de absorci&#243;n lenta/moderada sin fibra ni grasa. Estabiliza glucemia y llena gluc&#243;geno hep&#225;tico. Para que sea f&#225;cil de prepararlo, esto equivale a 6 rodajas de pan Bimbo blanco + 4 cucharadas soperas de mermelada, o 6 rodajas + 3 cucharadas soperas de miel</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--sea-teal);">-2h</div><div class="phase-content"><div class="phase-title">500 ml SUB9 Race Day (82 g CHO, 460 mg Na)</div><div class="phase-detail">Ciclodextrina: absorci&#243;n r&#225;pida con bajo impacto osm&#243;tico &#8594; vaciado g&#225;strico veloz, ideal para hidratar sin molestias.</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--sand-dark);">-45m</div><div class="phase-content"><div class="phase-title">High Energy Gel "Espresso" (50 g CHO, 80 mg cafe&#237;na)</div><div class="phase-detail">Glucosa + fructosa: doble transporte para maximizar absorci&#243;n. Energ&#237;a disponible justo al inicio.</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--sand-dark);">-30m</div><div class="phase-content"><div class="phase-title">3 c&#225;ps SUB9 Salts (750 mg Na)</div><div class="phase-detail">Pre-carga de sodio para equilibrio osm&#243;tico en agua fr&#237;a.</div></div></div>
+        <div class="phase"><div class="phase-marker">-48h</div><div class="phase-content"><div class="phase-title">Dos d&#237;as previos</div><div class="phase-detail">Much&#237;simo carbohidrato (arroz y pasta), algo de prote&#237;na, nada de fibra ni grasa para no entorpecer la digesti&#243;n.</div></div></div>
+        <div class="phase"><div class="phase-marker">-3h</div><div class="phase-content"><div class="phase-title">Desayuno: 120 g CHO</div><div class="phase-detail">Pan blanco + mermelada. CHO de absorci&#243;n lenta/moderada sin fibra ni grasa. Estabiliza glucemia y llena gluc&#243;geno hep&#225;tico. Para que sea f&#225;cil de prepararlo, esto equivale a 6 rodajas de pan Bimbo blanco + 4 cucharadas soperas de mermelada, o 6 rodajas + 3 cucharadas soperas de miel</div></div></div>
+        <div class="phase"><div class="phase-marker">-2h</div><div class="phase-content"><div class="phase-title">500 ml SUB9 Race Day (82 g CHO, 460 mg Na)</div><div class="phase-detail">Ciclodextrina: absorci&#243;n r&#225;pida con bajo impacto osm&#243;tico &#8594; vaciado g&#225;strico veloz, ideal para hidratar sin molestias.</div></div></div>
+        <div class="phase"><div class="phase-marker">-45m</div><div class="phase-content"><div class="phase-title">High Energy Gel "Espresso" (50 g CHO, 80 mg cafe&#237;na)</div><div class="phase-detail">Glucosa + fructosa: doble transporte para maximizar absorci&#243;n. Energ&#237;a disponible justo al inicio.</div></div></div>
+        <div class="phase"><div class="phase-marker">-30m</div><div class="phase-content"><div class="phase-title">3 c&#225;ps SUB9 Salts (750 mg Na)</div><div class="phase-detail">Pre-carga de sodio para equilibrio osm&#243;tico en agua fr&#237;a.</div></div></div>
       </div>
-      <div style="background:var(--green-soft); border-radius:14px; padding:16px 20px; margin-top:16px; border-left:4px solid var(--green);">
-        <p style="font-size:0.9rem; font-weight:700; color:var(--green);">&#9989; Glucosa en sangre medida en el barco antes de la salida: 150 mg/dL &#8212; perfecto para empezar.</p>
+      <div class="aviso aviso-ok separado">
+        <p>&#9989; Glucosa en sangre medida en el barco antes de la salida: 150 mg/dL &#8212; perfecto para empezar.</p>
       </div>
     </div>
 
     <!-- 7 AVITUALLAMIENTOS -->
-    <div class="section">
-      <div class="section-header"><div class="section-icon blue">&#127937;</div><h2>7 Avituallamientos en Boya</h2></div>
+    <div class="tarjeta bloque">
+      <div class="section-header"><div class="section-icon">&#127937;</div><h2>7 Avituallamientos en Boya</h2></div>
 
       <!-- Avit 1 -->
-      <div style="background:var(--gray-50); border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid var(--gray-200);">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <span style="background:var(--ocean-deep); color:white; padding:6px 12px; border-radius:8px; font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:700;">km 5</span>
-          <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--gray-500);">~1h48</span>
-          <span style="font-weight:700; color:var(--gray-700);">Avituallamiento 1</span>
-          <span style="margin-left:auto; background:var(--purple); color:white; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">100% Fructosa (GLUT5)</span>
+      <div class="avit">
+        <div class="avit-cabecera">
+          <span class="km">km 5</span>
+          <span class="hora">~1h48</span>
+          <span class="avit-nombre">Avituallamiento 1</span>
+          <span class="etiqueta avit-tipo">100% Fructosa (GLUT5)</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Geles</div><div style="font-size:0.85rem;">2&#215; High Fructose Gel (110 g CHO)</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--purple);">&#8594; GLUT5</span> fructosa de absorci&#243;n r&#225;pida</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">L&#237;quidos</div><div style="font-size:0.85rem;">600 ml Aquarius (36 g CHO) + 300 ml agua</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> + <span style="color:var(--purple);">GLUT5</span> sacarosa (50/50)</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Sales</div><div style="font-size:0.85rem;">3&#215; SUB9 Salts (750 mg Na)</div></div>
+        <div class="avit-rejilla">
+          <div class="avit-item"><div class="etiqueta-seccion">Geles</div><div class="avit-valor">2&#215; High Fructose Gel (110 g CHO)</div><div class="avit-via"><span class="via">&#8594; GLUT5</span> fructosa de absorci&#243;n r&#225;pida</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">L&#237;quidos</div><div class="avit-valor">600 ml Aquarius (36 g CHO) + 300 ml agua</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> + <span class="via">GLUT5</span> sacarosa (50/50)</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">Sales</div><div class="avit-valor">3&#215; SUB9 Salts (750 mg Na)</div></div>
         </div>
-        <div style="margin-top:12px; padding:10px 14px; background:var(--sea-ghost); border-radius:10px; font-size:0.82rem; color:var(--gray-600); font-style:italic;">Razonamiento: primer avituallamiento largo tras 1h48 &#8212; carga agresiva de fructosa v&#237;a GLUT5 para reponer r&#225;pido, m&#225;s l&#237;quido abundante porque el cuerpo a&#250;n suda m&#225;s al inicio. Sales altas (750 mg Na) para compensar p&#233;rdidas del arranque.</div>
+        <div class="razonamiento">Razonamiento: primer avituallamiento largo tras 1h48 &#8212; carga agresiva de fructosa v&#237;a GLUT5 para reponer r&#225;pido, m&#225;s l&#237;quido abundante porque el cuerpo a&#250;n suda m&#225;s al inicio. Sales altas (750 mg Na) para compensar p&#233;rdidas del arranque.</div>
       </div>
 
       <!-- Avit 2 -->
-      <div style="background:var(--gray-50); border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid var(--gray-200);">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <span style="background:var(--ocean-deep); color:white; padding:6px 12px; border-radius:8px; font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:700;">km 9</span>
-          <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--gray-500);">~3h15</span>
-          <span style="font-weight:700; color:var(--gray-700);">Avituallamiento 2</span>
-          <span style="margin-left:auto; background:var(--sea-teal); color:white; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">Malto:Fructosa (SGLT1+GLUT5)</span>
+      <div class="avit">
+        <div class="avit-cabecera">
+          <span class="km">km 9</span>
+          <span class="hora">~3h15</span>
+          <span class="avit-nombre">Avituallamiento 2</span>
+          <span class="etiqueta avit-tipo">Malto:Fructosa (SGLT1+GLUT5)</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Geles</div><div style="font-size:0.85rem;">1&#215; HE "Espresso" (50 g) + 1&#215; HE "Salty" (50 g)</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> maltodextrina + <span style="color:var(--purple);">GLUT5</span> fructosa &#183; 80 mg cafe&#237;na</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">L&#237;quidos</div><div style="font-size:0.85rem;">400 ml Powerade (26 g CHO) + 300 ml Aquarius Zero</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> + <span style="color:var(--purple);">GLUT5</span> sacarosa &#183; Zero para hidratar sin m&#225;s CHO</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Sales</div><div style="font-size:0.85rem;">2&#215; SUB9 Salts (500 mg Na)</div></div>
+        <div class="avit-rejilla">
+          <div class="avit-item"><div class="etiqueta-seccion">Geles</div><div class="avit-valor">1&#215; HE "Espresso" (50 g) + 1&#215; HE "Salty" (50 g)</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> maltodextrina + <span class="via">GLUT5</span> fructosa &#183; 80 mg cafe&#237;na</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">L&#237;quidos</div><div class="avit-valor">400 ml Powerade (26 g CHO) + 300 ml Aquarius Zero</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> + <span class="via">GLUT5</span> sacarosa &#183; Zero para hidratar sin m&#225;s CHO</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">Sales</div><div class="avit-valor">2&#215; SUB9 Salts (500 mg Na)</div></div>
         </div>
-        <div style="margin-top:12px; padding:10px 14px; background:var(--sea-ghost); border-radius:10px; font-size:0.82rem; color:var(--gray-600); font-style:italic;">Razonamiento: primera dosis de cafe&#237;na (Espresso) a las 3h15 &#8212; coincide con el primer tramo de posible baj&#243;n mental. Cambio a HE (maltodextrina) para diversificar v&#237;a SGLT1 tras la carga de fructosa del Avit 1. Menos l&#237;quido total, compensado con Aquarius Zero para hidratar sin sobrecargar CHO.</div>
+        <div class="razonamiento">Razonamiento: primera dosis de cafe&#237;na (Espresso) a las 3h15 &#8212; coincide con el primer tramo de posible baj&#243;n mental. Cambio a HE (maltodextrina) para diversificar v&#237;a SGLT1 tras la carga de fructosa del Avit 1. Menos l&#237;quido total, compensado con Aquarius Zero para hidratar sin sobrecargar CHO.</div>
       </div>
 
       <!-- Avit 3 -->
-      <div style="background:var(--gray-50); border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid var(--gray-200);">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <span style="background:var(--ocean-deep); color:white; padding:6px 12px; border-radius:8px; font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:700;">km 12.3</span>
-          <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--gray-500);">~4h26</span>
-          <span style="font-weight:700; color:var(--gray-700);">Avituallamiento 3</span>
-          <span style="margin-left:auto; background:linear-gradient(90deg, var(--purple), var(--sea-teal)); color:white; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">Mixto: Fructosa + Malto</span>
+      <div class="avit">
+        <div class="avit-cabecera">
+          <span class="km">km 12.3</span>
+          <span class="hora">~4h26</span>
+          <span class="avit-nombre">Avituallamiento 3</span>
+          <span class="etiqueta avit-tipo">Mixto: Fructosa + Malto</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Geles</div><div style="font-size:0.85rem;">1&#215; HF Cola (55 g) + 1&#215; HE base (50 g)</div><div style="font-size:0.75rem; margin-top:4px;">HF: <span style="color:var(--purple);">&#8594; GLUT5</span> fructosa &#183; HE: <span style="color:var(--sea-teal);">&#8594; SGLT1</span> maltodextrina</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">L&#237;quidos</div><div style="font-size:0.85rem;">500 ml Aquarius (30 g CHO) + 300 ml agua</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> + <span style="color:var(--purple);">GLUT5</span> sacarosa</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Sales</div><div style="font-size:0.85rem;">3&#215; SUB9 Salts (750 mg Na)</div></div>
+        <div class="avit-rejilla">
+          <div class="avit-item"><div class="etiqueta-seccion">Geles</div><div class="avit-valor">1&#215; HF Cola (55 g) + 1&#215; HE base (50 g)</div><div class="avit-via">HF: <span class="via">&#8594; GLUT5</span> fructosa &#183; HE: <span class="via">&#8594; SGLT1</span> maltodextrina</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">L&#237;quidos</div><div class="avit-valor">500 ml Aquarius (30 g CHO) + 300 ml agua</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> + <span class="via">GLUT5</span> sacarosa</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">Sales</div><div class="avit-valor">3&#215; SUB9 Salts (750 mg Na)</div></div>
         </div>
-        <div style="margin-top:12px; padding:10px 14px; background:var(--sea-ghost); border-radius:10px; font-size:0.82rem; color:var(--gray-600); font-style:italic;">Razonamiento: mitad de carrera &#8212; combo HF + HE para saturar ambos transportadores simult&#225;neamente. HF Cola: sabor fuerte para romper la fatiga de paladar. M&#225;s l&#237;quido (800 ml) y sales altas (750 mg Na) &#8212; los avituallamientos impares llevan m&#225;s volumen y sodio.</div>
+        <div class="razonamiento">Razonamiento: mitad de carrera &#8212; combo HF + HE para saturar ambos transportadores simult&#225;neamente. HF Cola: sabor fuerte para romper la fatiga de paladar. M&#225;s l&#237;quido (800 ml) y sales altas (750 mg Na) &#8212; los avituallamientos impares llevan m&#225;s volumen y sodio.</div>
       </div>
 
       <!-- Avit 4 -->
-      <div style="background:var(--gray-50); border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid var(--gray-200);">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <span style="background:var(--ocean-deep); color:white; padding:6px 12px; border-radius:8px; font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:700;">km 15.6</span>
-          <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--gray-500);">~5h38</span>
-          <span style="font-weight:700; color:var(--gray-700);">Avituallamiento 4</span>
-          <span style="margin-left:auto; background:linear-gradient(90deg, var(--sea-teal), var(--purple)); color:white; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">Mixto: Malto + Fructosa</span>
+      <div class="avit">
+        <div class="avit-cabecera">
+          <span class="km">km 15.6</span>
+          <span class="hora">~5h38</span>
+          <span class="avit-nombre">Avituallamiento 4</span>
+          <span class="etiqueta avit-tipo">Mixto: Malto + Fructosa</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Geles</div><div style="font-size:0.85rem;">1&#215; HE "Salty" (50 g) + 1&#215; HF libre (55 g)</div><div style="font-size:0.75rem; margin-top:4px;">HE: <span style="color:var(--sea-teal);">&#8594; SGLT1</span> maltodextrina &#183; HF: <span style="color:var(--purple);">&#8594; GLUT5</span> fructosa</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">L&#237;quidos</div><div style="font-size:0.85rem;">300 ml Powerade (20 g CHO) + 400 ml Powerade Zero</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> + <span style="color:var(--purple);">GLUT5</span> sacarosa &#183; Zero para volumen sin CHO extra</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Sales</div><div style="font-size:0.85rem;">2&#215; SUB9 Salts (500 mg Na)</div></div>
+        <div class="avit-rejilla">
+          <div class="avit-item"><div class="etiqueta-seccion">Geles</div><div class="avit-valor">1&#215; HE "Salty" (50 g) + 1&#215; HF libre (55 g)</div><div class="avit-via">HE: <span class="via">&#8594; SGLT1</span> maltodextrina &#183; HF: <span class="via">&#8594; GLUT5</span> fructosa</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">L&#237;quidos</div><div class="avit-valor">300 ml Powerade (20 g CHO) + 400 ml Powerade Zero</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> + <span class="via">GLUT5</span> sacarosa &#183; Zero para volumen sin CHO extra</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">Sales</div><div class="avit-valor">2&#215; SUB9 Salts (500 mg Na)</div></div>
         </div>
-        <div style="margin-top:12px; padding:10px 14px; background:var(--sea-ghost); border-radius:10px; font-size:0.82rem; color:var(--gray-600); font-style:italic;">Razonamiento: avituallamiento par = menos volumen y menos sodio (patr&#243;n alterno). HE Salty aporta sodio extra dentro del gel. HF libre: el sabor que mejor siente en ese momento. Powerade Zero como volumen de hidrataci&#243;n sin sobrecargar carbohidratos &#8212; las 5h38 ya acumulan mucho CHO.</div>
+        <div class="razonamiento">Razonamiento: avituallamiento par = menos volumen y menos sodio (patr&#243;n alterno). HE Salty aporta sodio extra dentro del gel. HF libre: el sabor que mejor siente en ese momento. Powerade Zero como volumen de hidrataci&#243;n sin sobrecargar carbohidratos &#8212; las 5h38 ya acumulan mucho CHO.</div>
       </div>
 
       <!-- Avit 5 -->
-      <div style="background:var(--gray-50); border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid var(--gray-200);">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <span style="background:var(--ocean-deep); color:white; padding:6px 12px; border-radius:8px; font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:700;">km 18.7</span>
-          <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--gray-500);">~6h45</span>
-          <span style="font-weight:700; color:var(--gray-700);">Avituallamiento 5</span>
-          <span style="margin-left:auto; background:linear-gradient(90deg, var(--purple), var(--sea-teal)); color:white; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">Mixto: Fructosa + Malto</span>
+      <div class="avit">
+        <div class="avit-cabecera">
+          <span class="km">km 18.7</span>
+          <span class="hora">~6h45</span>
+          <span class="avit-nombre">Avituallamiento 5</span>
+          <span class="etiqueta avit-tipo">Mixto: Fructosa + Malto</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Geles</div><div style="font-size:0.85rem;">1&#215; HF Cola (55 g) + 1&#215; HE base (50 g)</div><div style="font-size:0.75rem; margin-top:4px;">HF: <span style="color:var(--purple);">&#8594; GLUT5</span> fructosa &#183; HE: <span style="color:var(--sea-teal);">&#8594; SGLT1</span> maltodextrina</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">L&#237;quidos</div><div style="font-size:0.85rem;">500 ml Aquarius (30 g CHO) + 300 ml agua</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> + <span style="color:var(--purple);">GLUT5</span> sacarosa</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Sales</div><div style="font-size:0.85rem;">3&#215; SUB9 Salts (750 mg Na)</div></div>
+        <div class="avit-rejilla">
+          <div class="avit-item"><div class="etiqueta-seccion">Geles</div><div class="avit-valor">1&#215; HF Cola (55 g) + 1&#215; HE base (50 g)</div><div class="avit-via">HF: <span class="via">&#8594; GLUT5</span> fructosa &#183; HE: <span class="via">&#8594; SGLT1</span> maltodextrina</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">L&#237;quidos</div><div class="avit-valor">500 ml Aquarius (30 g CHO) + 300 ml agua</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> + <span class="via">GLUT5</span> sacarosa</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">Sales</div><div class="avit-valor">3&#215; SUB9 Salts (750 mg Na)</div></div>
         </div>
-        <div style="margin-top:12px; padding:10px 14px; background:var(--sea-ghost); border-radius:10px; font-size:0.82rem; color:var(--gray-600); font-style:italic;">Razonamiento: replica el patr&#243;n del Avit 3 (impar = m&#225;s volumen + m&#225;s Na). HF Cola de nuevo &#8212; sabor fuerte que funciona contra la fatiga de paladar a las casi 7h. HE base como absorci&#243;n sostenida v&#237;a SGLT1 para el tramo largo hasta el Avit 6.</div>
+        <div class="razonamiento">Razonamiento: replica el patr&#243;n del Avit 3 (impar = m&#225;s volumen + m&#225;s Na). HF Cola de nuevo &#8212; sabor fuerte que funciona contra la fatiga de paladar a las casi 7h. HE base como absorci&#243;n sostenida v&#237;a SGLT1 para el tramo largo hasta el Avit 6.</div>
       </div>
 
       <!-- Avit 6 -->
-      <div style="background:var(--gray-50); border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid var(--gray-200);">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <span style="background:var(--ocean-deep); color:white; padding:6px 12px; border-radius:8px; font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:700;">km 21.5</span>
-          <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--gray-500);">~7h45</span>
-          <span style="font-weight:700; color:var(--gray-700);">Avituallamiento 6</span>
-          <span style="margin-left:auto; background:var(--sea-teal); color:white; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">Malto:Fructosa (SGLT1+GLUT5)</span>
+      <div class="avit">
+        <div class="avit-cabecera">
+          <span class="km">km 21.5</span>
+          <span class="hora">~7h45</span>
+          <span class="avit-nombre">Avituallamiento 6</span>
+          <span class="etiqueta avit-tipo">Malto:Fructosa (SGLT1+GLUT5)</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Geles</div><div style="font-size:0.85rem;">1&#215; HE "Espresso" (50 g) + 1&#215; HE "Salty" (50 g)</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> maltodextrina + <span style="color:var(--purple);">GLUT5</span> fructosa &#183; 80 mg cafe&#237;na</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">L&#237;quidos</div><div style="font-size:0.85rem;">300 ml Powerade (20 g CHO) + 500 ml Powerade Zero</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> + <span style="color:var(--purple);">GLUT5</span> sacarosa &#183; Zero como volumen extra</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Sales</div><div style="font-size:0.85rem;">2&#215; SUB9 Salts (500 mg Na)</div></div>
+        <div class="avit-rejilla">
+          <div class="avit-item"><div class="etiqueta-seccion">Geles</div><div class="avit-valor">1&#215; HE "Espresso" (50 g) + 1&#215; HE "Salty" (50 g)</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> maltodextrina + <span class="via">GLUT5</span> fructosa &#183; 80 mg cafe&#237;na</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">L&#237;quidos</div><div class="avit-valor">300 ml Powerade (20 g CHO) + 500 ml Powerade Zero</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> + <span class="via">GLUT5</span> sacarosa &#183; Zero como volumen extra</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">Sales</div><div class="avit-valor">2&#215; SUB9 Salts (500 mg Na)</div></div>
         </div>
-        <div style="margin-top:12px; padding:10px 14px; background:var(--sea-ghost); border-radius:10px; font-size:0.82rem; color:var(--gray-600); font-style:italic;">Razonamiento: segunda y &#250;ltima dosis de cafe&#237;na (Espresso) &#8212; a las 7h45 es el momento de m&#225;xima fatiga mental, la cafe&#237;na apunta aqu&#237; deliberadamente. Replica el patr&#243;n del Avit 2 (par = Espresso + Salty). M&#225;s Powerade Zero que normal para hidratar sin a&#241;adir m&#225;s carga g&#225;strica en la recta final.</div>
+        <div class="razonamiento">Razonamiento: segunda y &#250;ltima dosis de cafe&#237;na (Espresso) &#8212; a las 7h45 es el momento de m&#225;xima fatiga mental, la cafe&#237;na apunta aqu&#237; deliberadamente. Replica el patr&#243;n del Avit 2 (par = Espresso + Salty). M&#225;s Powerade Zero que normal para hidratar sin a&#241;adir m&#225;s carga g&#225;strica en la recta final.</div>
       </div>
 
       <!-- Avit 7 -->
-      <div style="background:var(--gray-50); border-radius:16px; padding:20px; margin-bottom:16px; border:1px solid var(--gray-200);">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <span style="background:var(--ocean-deep); color:white; padding:6px 12px; border-radius:8px; font-family:'JetBrains Mono'; font-size:0.85rem; font-weight:700;">km 24</span>
-          <span style="font-family:'JetBrains Mono'; font-size:0.82rem; color:var(--gray-500);">~8h40</span>
-          <span style="font-weight:700; color:var(--gray-700);">Avituallamiento 7</span>
-          <span style="margin-left:auto; background:var(--purple); color:white; padding:3px 10px; border-radius:20px; font-size:0.72rem; font-weight:700;">100% Fructosa (GLUT5)</span>
+      <div class="avit">
+        <div class="avit-cabecera">
+          <span class="km">km 24</span>
+          <span class="hora">~8h40</span>
+          <span class="avit-nombre">Avituallamiento 7</span>
+          <span class="etiqueta avit-tipo">100% Fructosa (GLUT5)</span>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px;">
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Geles</div><div style="font-size:0.85rem;">1&#215; HF libre (55 g) + <s>1&#215; HE base (50 g)</s></div><div style="font-size:0.75rem; margin-top:4px;">HF: <span style="color:var(--purple);">&#8594; GLUT5</span> fructosa</div><div style="font-size:0.78rem; color:var(--coral); font-style:italic; margin-top:4px;">HE no tomado: no cab&#237;a en la boya</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">L&#237;quidos</div><div style="font-size:0.85rem;">400 ml Aquarius (24 g CHO) + 300 ml agua</div><div style="font-size:0.75rem; margin-top:4px;"><span style="color:var(--sea-teal);">&#8594; SGLT1</span> + <span style="color:var(--purple);">GLUT5</span> sacarosa</div></div>
-          <div style="background:white; padding:10px 14px; border-radius:10px;"><div style="font-size:0.7rem; font-weight:700; color:var(--gray-500); text-transform:uppercase;">Sales</div><div style="font-size:0.85rem;">2&#215; SUB9 Salts (500 mg Na)</div></div>
+        <div class="avit-rejilla">
+          <div class="avit-item"><div class="etiqueta-seccion">Geles</div><div class="avit-valor">1&#215; HF libre (55 g) + <s>1&#215; HE base (50 g)</s></div><div class="avit-via">HF: <span class="via">&#8594; GLUT5</span> fructosa</div><div class="avit-nota">HE no tomado: no cab&#237;a en la boya</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">L&#237;quidos</div><div class="avit-valor">400 ml Aquarius (24 g CHO) + 300 ml agua</div><div class="avit-via"><span class="via">&#8594; SGLT1</span> + <span class="via">GLUT5</span> sacarosa</div></div>
+          <div class="avit-item"><div class="etiqueta-seccion">Sales</div><div class="avit-valor">2&#215; SUB9 Salts (500 mg Na)</div></div>
         </div>
-        <div style="margin-top:12px; padding:10px 14px; background:var(--sea-ghost); border-radius:10px; font-size:0.82rem; color:var(--gray-600); font-style:italic;">Razonamiento: &#250;ltimo avituallamiento antes de los 3 km finales. Carga ligera &#8212; solo HF para energ&#237;a r&#225;pida v&#237;a GLUT5. El HE base estaba planificado pero no cab&#237;a en la boya (lecci&#243;n: optimizar el packing). Menos l&#237;quido y menos sales que los impares anteriores &#8212; quedan solo ~50 min de esfuerzo.</div>
+        <div class="razonamiento">Razonamiento: &#250;ltimo avituallamiento antes de los 3 km finales. Carga ligera &#8212; solo HF para energ&#237;a r&#225;pida v&#237;a GLUT5. El HE base estaba planificado pero no cab&#237;a en la boya (lecci&#243;n: optimizar el packing). Menos l&#237;quido y menos sales que los impares anteriores &#8212; quedan solo ~50 min de esfuerzo.</div>
       </div>
     </div>
 
     <!-- GELES ENTRE AVITUALLAMIENTOS -->
-    <div class="section">
-      <div style="background:var(--sand); border-left:4px solid var(--sand-dark); border-radius:12px; padding:16px 20px; margin-bottom:16px;">
-        <p style="font-size:0.9rem; font-weight:700; color:var(--sand-dark);">&#9888;&#65039; EN 2025, ESTOS NO LOS TOM&#201; porque no me entraban en la boya.</p>
+    <div class="tarjeta bloque">
+      <div class="aviso aviso-aviso separado-abajo">
+        <p>&#9888;&#65039; EN 2025, ESTOS NO LOS TOM&#201; porque no me entraban en la boya.</p>
       </div>
-      <div class="section-header"><div class="section-icon purple">&#128138;</div><h2>Geles entre avituallamientos (plan original)</h2></div>
+      <div class="section-header"><div class="section-icon">&#128138;</div><h2>Geles entre avituallamientos (plan original)</h2></div>
       <div class="phase-timeline">
-        <div class="phase"><div class="phase-marker" style="background:var(--gray-400);">~6h08</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 4</div><div class="phase-detail">Isotonic Gel Cola &#183; 22 g CHO &#183; 100 mg cafe&#237;na &#183; SGLT1 r&#225;pida (10-15 min)</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--gray-400);">~7h15</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 5</div><div class="phase-detail">Isotonic Gel Lima &#183; 22 g CHO &#183; SGLT1 r&#225;pida</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--gray-400);">~8h10</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 6</div><div class="phase-detail">Isotonic Gel Sand&#237;a &#183; 22 g CHO &#183; SGLT1 para evitar baj&#243;n previo al &#250;ltimo tramo</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--gray-400);">~9h00</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 7</div><div class="phase-detail">Isotonic Gel Cola &#183; 22 g CHO &#183; 100 mg cafe&#237;na &#183; Impulso final</div></div></div>
-        <div class="phase"><div class="phase-marker" style="background:var(--gray-400);">~9h35</div><div class="phase-content"><div class="phase-title">Tramo final (km 27)</div><div class="phase-detail">Isotonic Gel Lima &#183; 22 g CHO &#183; Entrada r&#225;pida para mantener hasta meta</div></div></div>
+        <div class="phase"><div class="phase-marker">~6h08</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 4</div><div class="phase-detail">Isotonic Gel Cola &#183; 22 g CHO &#183; 100 mg cafe&#237;na &#183; SGLT1 r&#225;pida (10-15 min)</div></div></div>
+        <div class="phase"><div class="phase-marker">~7h15</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 5</div><div class="phase-detail">Isotonic Gel Lima &#183; 22 g CHO &#183; SGLT1 r&#225;pida</div></div></div>
+        <div class="phase"><div class="phase-marker">~8h10</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 6</div><div class="phase-detail">Isotonic Gel Sand&#237;a &#183; 22 g CHO &#183; SGLT1 para evitar baj&#243;n previo al &#250;ltimo tramo</div></div></div>
+        <div class="phase"><div class="phase-marker">~9h00</div><div class="phase-content"><div class="phase-title">Despu&#233;s del Avit 7</div><div class="phase-detail">Isotonic Gel Cola &#183; 22 g CHO &#183; 100 mg cafe&#237;na &#183; Impulso final</div></div></div>
+        <div class="phase"><div class="phase-marker">~9h35</div><div class="phase-content"><div class="phase-title">Tramo final (km 27)</div><div class="phase-detail">Isotonic Gel Lima &#183; 22 g CHO &#183; Entrada r&#225;pida para mantener hasta meta</div></div></div>
       </div>
     </div>
   </div>
@@ -1147,7 +542,7 @@
   <div id="chatKeyPrompt" class="chat-key-prompt">
     <label>Introduce tu API key de Groq para chatear con tus datos</label>
     <input type="password" id="apiKeyInput" placeholder="gsk_..." />
-    <button onclick="saveApiKey()">Conectar</button>
+    <button class="boton boton-principal" onclick="saveApiKey()">Conectar</button>
     <div class="chat-key-note">La key se guarda en localStorage del navegador.</div>
   </div>
   <div id="chatBody" class="chat-body">
@@ -1283,22 +678,25 @@ function render(data) {
   const trend = last3.map(d => d.v);
   const trendRound = trend.map(v => Math.round(v));
   const trendDir = trend.length >= 2 && trend[trend.length - 1] > trend[trend.length - 2] ? '\u2191 Build' : '\u2192 Estable';
-  const trendColor = trendDir.includes('Build') ? 'var(--green)' : 'var(--gray-500)';
+  const trendColor = trendDir.includes('Build') ? 'var(--ok-texto)' : 'var(--gris-600)';
   const firstWeek = data[0]?.w || '';
   const lastWeek = data[data.length - 1]?.w || '';
   const currentWeek = data[data.length - 1];
 
   document.getElementById('kpiTitle').textContent = `Resumen de preparaci\u00f3n \u00b7 ${firstWeek} \u2013 ${lastWeek}`;
   document.getElementById('kpiGrid').innerHTML = `
-    <div class="kpi"><div class="kpi-label">Vol. total acumulado</div><div class="kpi-value" style="color:var(--sea-teal);">~${Math.round(totalVol)} km</div><div class="kpi-note">${data.length} semanas de entreno</div></div>
-    <div class="kpi"><div class="kpi-label">Semana pico</div><div class="kpi-value">${Math.round(peakWeek.v)} km</div><div class="kpi-note">${peakWeek.w}</div></div>
-    <div class="kpi"><div class="kpi-label">Semana actual</div><div class="kpi-value">${Math.round(currentWeek.v)} km</div><div class="kpi-note">${currentWeek.w}</div></div>
+    <div class="tarjeta cifra"><span class="etiqueta-seccion">Vol. total acumulado</span><span class="valor">~${Math.round(totalVol)} km</span><span class="que-es">${data.length} semanas de entreno</span></div>
+    <div class="tarjeta cifra"><span class="etiqueta-seccion">Semana pico</span><span class="valor">${Math.round(peakWeek.v)} km</span><span class="que-es">${peakWeek.w}</span></div>
+    <div class="tarjeta cifra"><span class="etiqueta-seccion">Semana actual</span><span class="valor">${Math.round(currentWeek.v)} km</span><span class="que-es">${currentWeek.w}</span></div>
   `;
 
   // Chart
   const ctx = document.getElementById('volChart').getContext('2d');
   if (chartInstance) chartInstance.destroy();
   const maxVol = peakWeek.v;
+  const css = getComputedStyle(document.documentElement);
+  const tok = n => css.getPropertyValue(n).trim();
+  const LETRA = tok('--letra');
   chartInstance = new Chart(ctx, {
     type: 'bar',
     data: {
@@ -1306,26 +704,23 @@ function render(data) {
       datasets: [
         { label: 'Volumen (km)', data: data.map(d => d.v),
           backgroundColor: data.map(d => {
-            if (d.n && d.n !== '0 km a\u00f1o ant.') return 'rgba(245,158,11,0.6)';
-            if (d.v >= 25) return 'rgba(14,165,233,0.85)';
-            if (d.v >= 18) return 'rgba(14,165,233,0.6)';
-            if (d.v >= 10) return 'rgba(14,165,233,0.4)';
-            return 'rgba(14,165,233,0.2)';
+            if (d.n && d.n !== '0 km a\u00f1o ant.') return tok('--gris-300');
+            return tok('--serie-1');
           }),
           borderRadius: 4, borderSkipped: false,
         },
         { label: 'Distancia Rande (27 km)', data: data.map(() => 27), type: 'line',
-          borderColor: 'rgba(244,63,94,0.5)', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false,
+          borderColor: tok('--tinta'), borderDash: [6, 4], borderWidth: 2, pointRadius: 0, fill: false,
         }
       ]
     },
     options: {
       responsive: true, maintainAspectRatio: false,
       plugins: {
-        legend: { display: true, position: 'top', labels: { usePointStyle: true, padding: 16, font: { size: 11, family: 'Inter' } } },
+        legend: { display: true, position: 'top', labels: { usePointStyle: true, padding: 16, color: tok('--tinta'), font: { size: 13, family: LETRA } } },
         tooltip: {
-          backgroundColor: '#0A1628', titleFont: { family: 'Inter', weight: '600' },
-          bodyFont: { family: 'JetBrains Mono' }, padding: 12, cornerRadius: 8,
+          backgroundColor: tok('--tinta-fuerte'), titleFont: { family: LETRA, weight: '700' },
+          bodyFont: { family: LETRA }, padding: 12, cornerRadius: 6,
           callbacks: { label: function(ctx2) {
             if (ctx2.datasetIndex === 1) return 'Objetivo: 27 km';
             const d = data[ctx2.dataIndex];
@@ -1334,8 +729,8 @@ function render(data) {
         }
       },
       scales: {
-        y: { beginAtZero: true, max: Math.ceil(maxVol / 5) * 5 + 5, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 11, family: 'JetBrains Mono' }, callback: v => Math.round(v) + ' km' } },
-        x: { grid: { display: false }, ticks: { font: { size: 9, family: 'Inter' }, maxRotation: 60 } }
+        y: { beginAtZero: true, max: Math.ceil(maxVol / 5) * 5 + 5, grid: { color: tok('--gris-200') }, border: { display: false }, ticks: { color: tok('--gris-600'), font: { size: 12, family: LETRA }, callback: v => Math.round(v) + ' km' } },
+        x: { grid: { display: false }, ticks: { color: tok('--gris-600'), font: { size: 11, family: LETRA }, maxRotation: 60 } }
       }
     }
   });
@@ -1352,7 +747,6 @@ function render(data) {
     const pctClass = d.p != null && d.p !== -1 ? (d.p >= 100 ? 'pct-up' : 'pct-down') : '';
     const pctText = d.p === -1 ? 'sin ref.' : (d.p != null ? d.p.toFixed(1) + '%' : '\u2014');
     const barW = (d.v / maxVol * 100).toFixed(0);
-    const noteStyle = d.n ? 'font-family:Inter,sans-serif;font-size:0.75rem;color:var(--gray-500);font-style:italic;' : '';
     const tr = document.createElement('tr');
     if (isPeak) tr.className = 'peak-row';
     tr.innerHTML = `
@@ -1360,7 +754,7 @@ function render(data) {
       <td class="vol-cell">${Math.round(d.v)}</td>
       <td><div class="vol-bar-wrap"><div class="vol-bar" style="width:${barW}%"></div></div></td>
       <td class="pct-cell ${pctClass}">${pctText}</td>
-      <td style="${noteStyle}">${d.n || ''}</td>
+      <td class="nota">${d.n || ''}</td>
     `;
     tbody.appendChild(tr);
   });
@@ -1375,7 +769,6 @@ function render(data) {
 function generatePhases(data) {
   const groups = {};
   data.forEach(d => { const m = d.w.split(' ')[1] || 'Otro'; if (!groups[m]) groups[m] = []; groups[m].push(d); });
-  const colors = ['var(--sea-teal)','var(--sand-dark)','var(--green)','var(--coral)','var(--purple)','var(--gray-500)','var(--sea-glow)'];
   let html = '', idx = 0;
   for (const [month, weeks] of Object.entries(groups)) {
     const vols = weeks.map(w => w.v);
@@ -1384,7 +777,7 @@ function generatePhases(data) {
     const notes = weeks.filter(w => w.n && w.n !== '0 km a\u00f1o ant.').map(w => w.n);
     const noteText = notes.length > 0 ? ` \u00b7 ${notes.join(', ')}` : '';
     const trendText = vols.length >= 2 ? ` (${vols.map(v => Math.round(v)).join(' \u2192 ')})` : '';
-    html += `<div class="phase"><div class="phase-marker" style="background:${colors[idx % colors.length]};">${idx + 1}</div><div class="phase-content"><div class="phase-title">${month}${noteText}</div><div class="phase-detail">Vol\u00famenes semanales${trendText}.</div><div class="phase-vol">Prom: ${avg} km/sem \u00b7 Pico: ${peak} km</div></div></div>`;
+    html += `<div class="phase"><div class="phase-marker">${idx + 1}</div><div class="phase-content"><div class="phase-title">${month}${noteText}</div><div class="phase-detail">Vol\u00famenes semanales${trendText}.</div><div class="phase-vol">Prom: ${avg} km/sem \u00b7 Pico: ${peak} km</div></div></div>`;
     idx++;
   }
   return html;
@@ -1395,15 +788,15 @@ function generateInsights(data, peakWeek, avg, trend) {
   const pctAbove20 = ((weeksAbove20 / data.length) * 100).toFixed(0);
   const travelWeeks = data.filter(d => d.n && d.n !== '0 km a\u00f1o ant.');
   let html = '';
-  html += `<div class="insight good"><div class="insight-title">\u2705 Volumen pico = distancia de carrera</div><div class="insight-text">Tu semana m\u00e1s alta fue ${Math.round(peakWeek.v)} km (${peakWeek.w}), pr\u00e1cticamente id\u00e9ntica a los 27 km de la prueba.</div></div>`;
+  html += `<div class="aviso aviso-ok insight"><div class="insight-title">\u2705 Volumen pico = distancia de carrera</div><div class="insight-text">Tu semana m\u00e1s alta fue ${Math.round(peakWeek.v)} km (${peakWeek.w}), pr\u00e1cticamente id\u00e9ntica a los 27 km de la prueba.</div></div>`;
   if (trend.length >= 2 && trend[trend.length - 1] > trend[trend.length - 2]) {
-    html += `<div class="insight good"><div class="insight-title">\u2705 Tendencia ascendente</div><div class="insight-text">Las \u00faltimas semanas muestran un build limpio: ${trend.map(v => Math.round(v)).join(' \u2192 ')}.</div></div>`;
+    html += `<div class="aviso aviso-ok insight"><div class="insight-title">\u2705 Tendencia ascendente</div><div class="insight-text">Las \u00faltimas semanas muestran un build limpio: ${trend.map(v => Math.round(v)).join(' \u2192 ')}.</div></div>`;
   }
   if (travelWeeks.length > 0) {
-    html += `<div class="insight warn"><div class="insight-title">\u26a0\ufe0f Viajes y compromisos impactan</div><div class="insight-text">Semanas con ${travelWeeks.map(w => w.n).join(', ')} muestran ca\u00eddas de volumen.</div></div>`;
+    html += `<div class="aviso aviso-aviso insight"><div class="insight-title">\u26a0\ufe0f Viajes y compromisos impactan</div><div class="insight-text">Semanas con ${travelWeeks.map(w => w.n).join(', ')} muestran ca\u00eddas de volumen.</div></div>`;
   }
-  html += `<div class="insight info"><div class="insight-title">\u1f4a1 ${pctAbove20}% de semanas \u2265 20 km</div><div class="insight-text">${weeksAbove20} de ${data.length} semanas superaron los 20 km. Media: ${Math.round(avg)} km/sem.</div></div>`;
-  html += `<div class="insight good"><div class="insight-title">\u2705 Ritmo 1:53/100m = colch\u00f3n amplio</div><div class="insight-text">A 1:53/100m el tiempo estimado es ~8h30, lo que deja ~1h de margen sobre el l\u00edmite de 9:30h.</div></div>`;
+  html += `<div class="aviso aviso-info insight"><div class="insight-title">\u1f4a1 ${pctAbove20}% de semanas \u2265 20 km</div><div class="insight-text">${weeksAbove20} de ${data.length} semanas superaron los 20 km. Media: ${Math.round(avg)} km/sem.</div></div>`;
+  html += `<div class="aviso aviso-ok insight"><div class="insight-title">\u2705 Ritmo 1:53/100m = colch\u00f3n amplio</div><div class="insight-text">A 1:53/100m el tiempo estimado es ~8h30, lo que deja ~1h de margen sobre el l\u00edmite de 9:30h.</div></div>`;
   return html;
 }
 
@@ -1553,7 +946,7 @@ async function sendChat() {
 
 <script src="/chat-widget.js" defer
   data-page="rande"
-  data-accent="#0EA5E9"
+  data-accent="#08668A"
   data-title="Asistente de Rande"
   data-greeting="Pregúntame por entrenos, ritmos, nutrición o logística de Rande."
   data-suggest='["¿Cómo voy de forma?","Resume los próximos hitos","¿Qué hago el día previo?"]'></script>
