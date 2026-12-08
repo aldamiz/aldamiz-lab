@@ -23,6 +23,7 @@
   --gris-200: #E1E3EC;
   --gris-100: #F0F1F5;
   --blanco: #FFFFFF;
+  --fondo: #FAFAFC;     /* fondo de página: casi blanco */
 
   /* Estados: el color vivo de 2019 para puntos y fondos; el oscuro para el texto */
   --ok: #40E6C4;        --ok-texto: #0E7C68;      --ok-fondo: #E3FBF5;
@@ -59,7 +60,7 @@ body {
   font-size: var(--t-m);
   line-height: 1.5;
   color: var(--tinta);
-  background: var(--gris-100);
+  background: var(--fondo);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -90,7 +91,7 @@ small, .secundario { color: var(--gris-600); font-size: var(--t-s); }
 .rejilla { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
 /* Tarjeta */
-.tarjeta { background: var(--blanco); border-radius: var(--r-m); padding: var(--e-5); box-shadow: var(--sombra); }
+.tarjeta { background: var(--blanco); border: 1px solid var(--gris-200); border-radius: var(--r-m); padding: var(--e-5); box-shadow: var(--sombra); }
 .tarjeta h3 { font-size: var(--t-l); margin-bottom: var(--e-2); }
 
 /* Cifra destacada */
