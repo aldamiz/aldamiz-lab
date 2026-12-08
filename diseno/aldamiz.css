@@ -78,7 +78,7 @@ small, .secundario { color: var(--gris-600); font-size: var(--t-s); }
 /* Regla del rosa: como mucho un elemento rosa por pantalla que pida atención
    (el círculo de un botón, la cifra que importa, la serie principal). El resto, tinta y grises.
    En páginas con muchas cifras, el rosa marca solo lo que cambia una decisión. */
-.destacado { color: var(--rosa-texto); }
+.destacado, .cifra .valor.destacado { color: var(--rosa-texto); }
 
 /* Página */
 .pagina { max-width: 1040px; margin: 0 auto; padding: var(--e-7) var(--e-5); }
