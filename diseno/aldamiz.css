@@ -1,0 +1,208 @@
+/* Sistema de diseño de Gabi para lab.aldamiz.com
+   Basado en la paleta de Chicisimo de 2019 (Dropbox: 09-misc/chicisimo/6.- Team Back ups/1. Mireia UX UI/# 00 Design Resources/color_palette/color_palette_OK.sketch).
+   Uso: <link rel="stylesheet" href="/diseno/aldamiz.css"> y las clases de abajo. Referencia visual: /diseno/
+   Creado el 8-dic-2026. */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Rosa de 2019: el acento por defecto. #FF069C solo para fondos, iconos y detalles; para texto, --rosa-texto. */
+  --rosa: #FF069C;
+  --rosa-pulsado: #DF158E;
+  --rosa-texto: #C5007F;
+  --rosa-suave: #FFE6F4;
+
+  /* Acento: el color del tema. Por defecto, el rosa. Cada tema lo cambia con data-tema en <html>. */
+  --acento: var(--rosa);
+  --acento-pulsado: var(--rosa-pulsado);
+  --acento-texto: var(--rosa-texto);
+  --acento-suave: var(--rosa-suave);
+  --acento-borde: #F7CDE3;
+
+  /* Tinta: texto y botones principales */
+  --tinta: #484453;
+  --tinta-fuerte: #232128;
+
+  /* Grises morados: de oscuro a claro */
+  --gris-600: #6A7492;
+  --gris-400: #9BA4BF;
+  --gris-300: #C3C8D9;
+  --gris-200: #E1E3EC;
+  --gris-100: #F0F1F5;
+  --blanco: #FFFFFF;
+  --fondo: #FAFAFC;     /* fondo de página: casi blanco */
+
+  /* Estados: el color vivo de 2019 para puntos y fondos; el oscuro para el texto */
+  --ok: #40E6C4;        --ok-texto: #0E7C68;      --ok-fondo: #E3FBF5;
+  --aviso: #F8DD6B;     --aviso-texto: #8A6A00;   --aviso-fondo: #FEF8DF;
+  --info: #40DBE6;      --info-texto: #1C7C8A;    --info-fondo: #E2F9FA;
+  --error: #D92D20;     --error-texto: #B42318;   --error-fondo: #FDECEA;
+
+  /* Series de gráficos, en este orden y sin saltarse ninguno. Validadas para daltonismo
+     entre series vecinas y con contraste de 3 a 1 sobre blanco. Con más de cinco series, agrupar en "Otros". */
+  --serie-1: #E0218A;  /* rosa */
+  --serie-2: #3A7BD5;  /* azul */
+  --serie-3: #0E9C8C;  /* verde azulado */
+  --serie-4: #B97A00;  /* ámbar */
+  --serie-5: #7A52C7;  /* morado */
+  /* Cada tema reordena las series para que la primera sea su acento; todas las combinaciones están validadas. */
+  --serie-otros: #9BA4BF;
+
+  /* Letra */
+  --letra: "Avenir Next", "Nunito Sans", -apple-system, system-ui, sans-serif;
+  --t-xs: 13px; --t-s: 15px; --t-m: 17px; --t-l: 20px; --t-xl: 24px; --t-2xl: 32px; --t-3xl: 40px;
+
+  /* Espacios */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 64px;
+
+  /* Esquinas y sombras */
+  --r-s: 6px; --r-m: 12px; --r-l: 20px; --r-pastilla: 999px;
+  --sombra: 0 1px 2px rgba(35,33,40,.06), 0 2px 8px rgba(35,33,40,.08);
+  --sombra-alta: 0 4px 24px rgba(35,33,40,.12);
+}
+
+/* Temas: una base fija y un acento por tema. Se elige con <html data-tema="..."> (en <html>, para que los gráficos lean también el color).
+   rosa (Lagun y lo demás, por defecto) · mar (natación y deporte) · salud · dinero */
+[data-tema="mar"] {
+  --acento: #1592B8; --acento-pulsado: #0A7EA4; --acento-texto: #08668A; --acento-suave: #E2F2F8; --acento-borde: #C5E3EE;
+  --serie-1: #1592B8; --serie-2: #E0218A; --serie-3: #B97A00; --serie-4: #7A52C7; --serie-5: #0E9C8C;
+}
+[data-tema="salud"] {
+  --acento: #1E9E6A; --acento-pulsado: #178A5B; --acento-texto: #137A50; --acento-suave: #E3F5EC; --acento-borde: #C3E8D5;
+  --serie-1: #1E9E6A; --serie-2: #3A7BD5; --serie-3: #E0218A; --serie-4: #B97A00; --serie-5: #7A52C7;
+}
+[data-tema="dinero"] {
+  --acento: #484453; --acento-pulsado: #232128; --acento-texto: #232128; --acento-suave: #ECEBF1; --acento-borde: #D6D4DE;
+  --serie-1: #3A7BD5; --serie-2: #0E9C8C; --serie-3: #B97A00; --serie-4: #7A52C7; --serie-5: #E0218A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--letra);
+  font-size: var(--t-m);
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { color: var(--tinta-fuerte); line-height: 1.2; font-weight: 700; }
+h1 { font-size: var(--t-3xl); letter-spacing: -0.02em; }
+h2 { font-size: var(--t-2xl); letter-spacing: -0.01em; }
+h3 { font-size: var(--t-xl); }
+h4 { font-size: var(--t-l); }
+p + p { margin-top: var(--e-3); }
+a { color: var(--acento-texto); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--acento-pulsado); }
+small, .secundario { color: var(--gris-600); font-size: var(--t-s); }
+.etiqueta-seccion { font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gris-600); }
+.fecha { font-size: var(--t-xs); color: var(--gris-600); }
+
+/* Regla del acento: como mucho un elemento de color por pantalla que pida atención
+   (el círculo de un botón, la cifra que importa, la serie principal). El resto, tinta y grises.
+   En páginas con muchas cifras, el acento marca solo lo que cambia una decisión. */
+.destacado, .cifra .valor.destacado { color: var(--acento-texto); }
+
+/* Página */
+.pagina { max-width: 1040px; margin: 0 auto; padding: var(--e-7) var(--e-5); }
+.pagina-estrecha { max-width: 720px; margin: 0 auto; padding: var(--e-7) var(--e-5); }
+.cabecera { margin-bottom: var(--e-6); }
+.cabecera p { color: var(--gris-600); margin-top: var(--e-2); }
+.seccion { margin-top: var(--e-7); }
+.seccion > h2, .seccion > h3 { margin-bottom: var(--e-4); }
+.rejilla { display: grid; gap: var(--e-4); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+/* Tarjeta */
+.tarjeta { background: var(--blanco); border: 1px solid var(--gris-200); border-radius: var(--r-m); padding: var(--e-5); box-shadow: var(--sombra); }
+.tarjeta h3 { font-size: var(--t-l); margin-bottom: var(--e-2); }
+
+/* Cifra destacada */
+.cifra { display: flex; flex-direction: column; gap: var(--e-1); }
+.cifra .valor { font-size: var(--t-2xl); font-weight: 800; color: var(--tinta-fuerte); line-height: 1.1; }
+.cifra .que-es { font-size: var(--t-s); color: var(--gris-600); }
+
+/* Botones: mayúsculas en negrita, como en 2019 */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-3);
+  font: 700 var(--t-s)/1 var(--letra); letter-spacing: .04em; text-transform: uppercase;
+  padding: 14px var(--e-5); border: 0; border-radius: var(--r-pastilla);
+  cursor: pointer; text-decoration: none; transition: background .15s, box-shadow .15s;
+}
+.boton-principal { background: var(--tinta); color: var(--blanco); }
+.boton-principal:hover { background: var(--tinta-fuerte); color: var(--blanco); }
+.boton-secundario { background: var(--blanco); color: var(--tinta-fuerte); box-shadow: var(--sombra); border-radius: var(--r-s); }
+.boton-secundario:hover { box-shadow: var(--sombra-alta); color: var(--tinta-fuerte); }
+.boton-texto { background: none; color: var(--tinta-fuerte); padding-left: 0; padding-right: 0; }
+.boton-texto:hover { color: var(--tinta-fuerte); }
+/* El círculo de color con el icono, la firma del sistema */
+.circulo {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: 50%; background: var(--acento); color: var(--blanco); font-size: 14px;
+}
+.circulo-grande { width: 44px; height: 44px; font-size: 20px; }
+.boton:hover .circulo { background: var(--acento-pulsado); }
+
+/* Etiquetas */
+.etiqueta { display: inline-block; font-size: var(--t-xs); font-weight: 700; padding: 3px 10px; border-radius: var(--r-pastilla); background: var(--gris-200); color: var(--tinta); }
+.etiqueta-acento, .etiqueta-rosa { background: var(--acento-suave); color: var(--acento-texto); }
+.etiqueta-ok { background: var(--ok-fondo); color: var(--ok-texto); }
+.etiqueta-aviso { background: var(--aviso-fondo); color: var(--aviso-texto); }
+.etiqueta-error { background: var(--error-fondo); color: var(--error-texto); }
+
+/* Avisos */
+.aviso { display: flex; gap: var(--e-3); padding: var(--e-4); border-radius: var(--r-m); font-size: var(--t-s); border-left: 4px solid; }
+.aviso-info { background: var(--info-fondo); color: var(--info-texto); border-color: var(--info); }
+.aviso-ok { background: var(--ok-fondo); color: var(--ok-texto); border-color: var(--ok); }
+.aviso-aviso { background: var(--aviso-fondo); color: var(--aviso-texto); border-color: var(--aviso); }
+.aviso-error { background: var(--error-fondo); color: var(--error-texto); border-color: var(--error); }
+
+/* Tabla */
+.tabla { width: 100%; border-collapse: collapse; background: var(--blanco); border-radius: var(--r-m); overflow: hidden; box-shadow: var(--sombra); font-size: var(--t-s); }
+.tabla th { text-align: left; font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gris-600); background: var(--gris-100); padding: var(--e-3) var(--e-4); }
+.tabla td { padding: var(--e-3) var(--e-4); border-top: 1px solid var(--gris-200); }
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.envoltorio-tabla { overflow-x: auto; }
+
+/* Formularios */
+.campo { display: flex; flex-direction: column; gap: var(--e-2); }
+.campo label { font-size: var(--t-s); font-weight: 600; color: var(--tinta-fuerte); }
+.campo input, .campo select, .campo textarea {
+  font: var(--t-m) var(--letra); color: var(--tinta-fuerte);
+  padding: 12px var(--e-4); border: 1px solid var(--gris-300); border-radius: var(--r-s); background: var(--blanco);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-suave); }
+
+/* Barra de progreso */
+.progreso { height: 8px; background: var(--gris-200); border-radius: var(--r-pastilla); overflow: hidden; }
+.progreso > span { display: block; height: 100%; background: var(--tinta); border-radius: var(--r-pastilla); }
+.progreso-acento > span, .progreso-rosa > span { background: var(--acento); }
+
+/* Banda de cabecera: el color del tema, suave, que se funde con el fondo */
+.banda { background: linear-gradient(180deg, var(--acento-suave) 0%, var(--fondo) 100%); }
+.banda .etiqueta-seccion { color: var(--acento-texto); }
+.banda .tarjeta { border-color: var(--acento-borde); }
+
+/* Caja: bloque gris plano dentro de una tarjeta, sin sombra */
+.caja { background: var(--gris-100); border-radius: var(--r-m); padding: var(--e-4); }
+
+/* Pestañas */
+.pestanas { display: flex; gap: var(--e-2); flex-wrap: wrap; }
+.pestana {
+  font: 700 var(--t-s)/1 var(--letra); padding: 12px var(--e-5); border-radius: var(--r-pastilla);
+  border: 1px solid var(--gris-200); background: var(--blanco); color: var(--tinta-fuerte); cursor: pointer;
+}
+.pestana:hover { border-color: var(--gris-300); }
+.pestana.activa, .pestana[aria-selected="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--blanco); }
+
+/* Punto de categoría fuera de un gráfico: el color va en el punto, nunca en el texto */
+.punto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+hr { border: 0; border-top: 1px solid var(--gris-200); margin: var(--e-6) 0; }
+
+@media (max-width: 600px) {
+  h1 { font-size: var(--t-2xl); }
+  h2 { font-size: var(--t-xl); }
+  .pagina, .pagina-estrecha { padding: var(--e-6) var(--e-4); }
+  .tarjeta { padding: var(--e-4); }
+}

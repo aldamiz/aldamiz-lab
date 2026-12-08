@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de diseño — Gabi Aldamiz</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FF069C'/></svg>">
+<script src="/guard.js"></script>
+<link rel="stylesheet" href="aldamiz.css">
+<style>
+  .muestras { display: grid; gap: var(--e-3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .muestra { background: var(--blanco); border-radius: var(--r-m); overflow: hidden; box-shadow: var(--sombra); }
+  .muestra .color { height: 72px; }
+  .muestra .datos { padding: var(--e-3); font-size: var(--t-xs); }
+  .muestra .datos b { display: block; color: var(--tinta-fuerte); font-size: var(--t-s); }
+  .fila { display: flex; flex-wrap: wrap; gap: var(--e-4); align-items: center; }
+  .escala-letra > * + * { margin-top: var(--e-3); }
+  .espacio { display: flex; align-items: center; gap: var(--e-3); font-size: var(--t-xs); color: var(--gris-600); }
+  .espacio span { display: block; height: 12px; background: var(--gris-400); border-radius: 2px; }
+  pre { background: var(--tinta-fuerte); color: var(--gris-100); padding: var(--e-4); border-radius: var(--r-m); font-size: var(--t-xs); overflow-x: auto; }
+  .barras { display: flex; align-items: flex-end; gap: var(--e-3); height: 120px; }
+  .barras div { flex: 1; border-radius: var(--r-s) var(--r-s) 0 0; }
+</style>
+</head>
+<body>
+<div class="banda"><div class="pagina" style="padding-bottom:var(--e-5)">
+  <header class="cabecera" style="margin-bottom:0">
+    <p class="etiqueta-seccion">lab.aldamiz.com</p>
+    <h1>Sistema de diseño</h1>
+    <p>Colores, letra y piezas para todas las páginas personales de Gabi. Parte de la paleta de Chicisimo de 2019.</p>
+    <p class="fecha">Creado el 8 de diciembre de 2026</p>
+  </header>
+</div></div>
+<div class="pagina" style="padding-top:0">
+
+  <section class="seccion">
+    <h2>Cómo se usa</h2>
+    <p>Cada página carga una sola hoja de estilos y usa sus clases y variables.</p>
+    <pre>&lt;link rel="stylesheet" href="https://lab.aldamiz.com/diseno/aldamiz.css"&gt;
+&lt;html lang="es" data-tema="mar"&gt;</pre>
+    <p class="secundario" style="margin-top:var(--e-3)">En un artefacto de Claude, que no carga ficheros de fuera, la hoja de estilos se copia entera dentro de la página.</p>
+  </section>
+
+  <section class="seccion">
+    <h2>Colores</h2>
+    <p class="etiqueta-seccion" style="margin-bottom:var(--e-3)">Marca y tinta</p>
+    <div class="muestras">
+      <div class="muestra"><div class="color" style="background:#FF069C"></div><div class="datos"><b>Rosa</b>#FF069C · fondos, iconos, detalles</div></div>
+      <div class="muestra"><div class="color" style="background:#DF158E"></div><div class="datos"><b>Rosa pulsado</b>#DF158E</div></div>
+      <div class="muestra"><div class="color" style="background:#C5007F"></div><div class="datos"><b>Rosa para texto</b>#C5007F · enlaces</div></div>
+      <div class="muestra"><div class="color" style="background:#FFE6F4"></div><div class="datos"><b>Rosa suave</b>#FFE6F4</div></div>
+      <div class="muestra"><div class="color" style="background:#484453"></div><div class="datos"><b>Tinta</b>#484453 · texto, botones</div></div>
+      <div class="muestra"><div class="color" style="background:#232128"></div><div class="datos"><b>Tinta fuerte</b>#232128 · títulos</div></div>
+    </div>
+
+    <p class="etiqueta-seccion" style="margin:var(--e-5) 0 var(--e-3)">Grises morados</p>
+    <div class="muestras">
+      <div class="muestra"><div class="color" style="background:#6A7492"></div><div class="datos"><b>Gris 600</b>#6A7492 · texto secundario</div></div>
+      <div class="muestra"><div class="color" style="background:#9BA4BF"></div><div class="datos"><b>Gris 400</b>#9BA4BF · iconos apagados</div></div>
+      <div class="muestra"><div class="color" style="background:#C3C8D9"></div><div class="datos"><b>Gris 300</b>#C3C8D9 · bordes</div></div>
+      <div class="muestra"><div class="color" style="background:#E1E3EC"></div><div class="datos"><b>Gris 200</b>#E1E3EC · separadores</div></div>
+      <div class="muestra"><div class="color" style="background:#F0F1F5"></div><div class="datos"><b>Gris 100</b>#F0F1F5 · cabeceras de tabla</div></div>
+      <div class="muestra"><div class="color" style="background:#FAFAFC;border-bottom:1px solid #E1E3EC"></div><div class="datos"><b>Fondo</b>#FAFAFC · fondo de página</div></div>
+    </div>
+
+    <p class="etiqueta-seccion" style="margin:var(--e-5) 0 var(--e-3)">Estados</p>
+    <div class="muestras">
+      <div class="muestra"><div class="color" style="background:#40E6C4"></div><div class="datos"><b>Bien</b>#40E6C4 · texto #0E7C68</div></div>
+      <div class="muestra"><div class="color" style="background:#F8DD6B"></div><div class="datos"><b>Atención</b>#F8DD6B · texto #8A6A00</div></div>
+      <div class="muestra"><div class="color" style="background:#40DBE6"></div><div class="datos"><b>Información</b>#40DBE6 · texto #1C7C8A</div></div>
+      <div class="muestra"><div class="color" style="background:#D92D20"></div><div class="datos"><b>Error</b>#D92D20 · texto #B42318</div></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Temas</h2>
+    <p style="margin-bottom:var(--e-4)">La base es siempre la misma: letra, tinta, grises, fondo, tarjetas y botones. Cada tema cambia solo el acento: el título, la cifra clave y la serie principal de los gráficos.</p>
+    <div class="rejilla">
+      <div class="tarjeta" data-tema="rosa"><p class="etiqueta-seccion">rosa · por defecto</p><p class="cifra"><span class="valor destacado">Lagun</span><span class="que-es">Lagun y lo demás · #FF069C</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+      <div class="tarjeta" data-tema="mar"><p class="etiqueta-seccion">mar</p><p class="cifra"><span class="valor destacado">27 km</span><span class="que-es">Natación y deporte · #1592B8</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+      <div class="tarjeta" data-tema="salud"><p class="etiqueta-seccion">salud</p><p class="cifra"><span class="valor destacado">118/76</span><span class="que-es">Salud · #1E9E6A</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+      <div class="tarjeta" data-tema="dinero"><p class="etiqueta-seccion">dinero</p><p class="cifra"><span class="valor destacado">817k</span><span class="que-es">Dinero · #484453</span></p><div class="progreso progreso-acento" style="margin-top:var(--e-3)"><span style="width:70%"></span></div></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Letra</h2>
+    <p class="secundario" style="margin-bottom:var(--e-4)">Avenir Next, la de 2019, que ya viene en el Mac y el iPhone. En otros aparatos sale Nunito Sans, muy parecida.</p>
+    <div class="tarjeta escala-letra">
+      <h1>Título de página · 40</h1>
+      <h2>Título de sección · 32</h2>
+      <h3>Subtítulo · 24</h3>
+      <h4>Título de tarjeta · 20</h4>
+      <p>Texto normal · 17. Las páginas se leen sobre todo en el portátil, y en el móvil no se rompen.</p>
+      <p class="secundario">Texto secundario · 15</p>
+      <p class="etiqueta-seccion">Etiqueta de sección · 13</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>El acento, con medida</h2>
+    <p>Como mucho un elemento del color del tema por pantalla que pida atención: el círculo de un botón, la cifra que importa o la serie principal de un gráfico. Todo lo demás va en tinta y grises.</p>
+  </section>
+
+  <section class="seccion">
+    <h2>Botones</h2>
+    <div class="tarjeta">
+      <div class="fila">
+        <a class="boton boton-principal" href="#">Siguiente <span class="circulo">›</span></a>
+        <a class="boton boton-secundario" href="#">Ver ahora</a>
+        <a class="boton boton-texto" href="#">Tengo un enlace <span class="circulo circulo-grande">+</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Tarjetas y cifras</h2>
+    <div class="rejilla">
+      <div class="tarjeta cifra"><span class="etiqueta-seccion">Natación</span><span class="valor destacado">42 km</span><span class="que-es">nadados en noviembre de 2026</span></div>
+      <div class="tarjeta cifra"><span class="etiqueta-seccion">Tensión</span><span class="valor">118/76</span><span class="que-es">media de la última semana</span></div>
+      <div class="tarjeta cifra"><span class="etiqueta-seccion">Objetivo</span><span class="valor">68 %</span><div class="progreso progreso-rosa"><span style="width:68%"></span></div></div>
+    </div>
+    <p class="fecha" style="margin-top:var(--e-3)">Cifras de ejemplo.</p>
+  </section>
+
+  <section class="seccion">
+    <h2>Etiquetas y avisos</h2>
+    <div class="fila" style="margin-bottom:var(--e-4)">
+      <span class="etiqueta">Normal</span>
+      <span class="etiqueta etiqueta-rosa">Destacada</span>
+      <span class="etiqueta etiqueta-ok">Hecho</span>
+      <span class="etiqueta etiqueta-aviso">Pendiente</span>
+      <span class="etiqueta etiqueta-error">Vencido</span>
+    </div>
+    <div style="display:grid;gap:var(--e-3)">
+      <div class="aviso aviso-info">Información: el dato se actualiza cada mañana.</div>
+      <div class="aviso aviso-ok">Bien: la copia de seguridad terminó.</div>
+      <div class="aviso aviso-aviso">Atención: el pasaporte caduca en tres meses.</div>
+      <div class="aviso aviso-error">Error: no se pudo leer el fichero.</div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Tabla</h2>
+    <div class="envoltorio-tabla">
+      <table class="tabla">
+        <thead><tr><th>Mes</th><th class="num">Distancia</th><th class="num">Sesiones</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Septiembre</td><td class="num">38 km</td><td class="num">14</td><td><span class="etiqueta etiqueta-ok">Hecho</span></td></tr>
+          <tr><td>Octubre</td><td class="num">45 km</td><td class="num">16</td><td><span class="etiqueta etiqueta-ok">Hecho</span></td></tr>
+          <tr><td>Noviembre</td><td class="num">42 km</td><td class="num">15</td><td><span class="etiqueta etiqueta-aviso">Pendiente</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Gráficos</h2>
+    <p class="secundario" style="margin-bottom:var(--e-4)">Las series usan estos colores, en este orden: rosa, azul, verde azulado, ámbar y morado. Con más de cinco, el resto va junto como "Otros" en gris.</p>
+    <div class="tarjeta">
+      <div class="barras">
+        <div style="height:90%;background:var(--serie-1)"></div>
+        <div style="height:70%;background:var(--serie-2)"></div>
+        <div style="height:55%;background:var(--serie-3)"></div>
+        <div style="height:40%;background:var(--serie-4)"></div>
+        <div style="height:25%;background:var(--serie-5)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Pestañas, cajas y puntos</h2>
+    <div class="tarjeta" style="display:grid;gap:var(--e-4)">
+      <div class="pestanas"><button class="pestana activa">Entreno</button><button class="pestana">Nutrición</button><button class="pestana">Carrera</button></div>
+      <div class="rejilla"><div class="caja cifra"><span class="etiqueta-seccion">Semana pico</span><span class="valor">42 km</span></div><div class="caja cifra"><span class="etiqueta-seccion">Semana actual</span><span class="valor">3 km</span></div></div>
+      <p><span class="punto" style="background:var(--serie-1)"></span>SGLT1 &nbsp; <span class="punto" style="background:var(--serie-2)"></span>GLUT5</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Formulario</h2>
+    <div class="tarjeta" style="display:grid;gap:var(--e-4);max-width:420px">
+      <div class="campo"><label for="n">Nombre</label><input id="n" placeholder="Escribe aquí"></div>
+      <div class="campo"><label for="s">Categoría</label><select id="s"><option>Salud</option><option>Deporte</option></select></div>
+      <div><button class="boton boton-principal">Guardar <span class="circulo">›</span></button></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <h2>Espacios y esquinas</h2>
+    <div class="tarjeta" style="display:grid;gap:var(--e-2)">
+      <div class="espacio"><span style="width:4px"></span>4</div>
+      <div class="espacio"><span style="width:8px"></span>8</div>
+      <div class="espacio"><span style="width:12px"></span>12</div>
+      <div class="espacio"><span style="width:16px"></span>16</div>
+      <div class="espacio"><span style="width:24px"></span>24</div>
+      <div class="espacio"><span style="width:32px"></span>32</div>
+      <div class="espacio"><span style="width:48px"></span>48</div>
+      <div class="espacio"><span style="width:64px"></span>64</div>
+      <p class="secundario" style="margin-top:var(--e-3)">Esquinas de 6 en botones y campos, 12 en tarjetas, 20 en bloques grandes, y redondas en pastillas.</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
