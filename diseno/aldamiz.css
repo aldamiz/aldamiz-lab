@@ -72,8 +72,8 @@
   --serie-1: #1E9E6A; --serie-2: #3A7BD5; --serie-3: #E0218A; --serie-4: #B97A00; --serie-5: #7A52C7;
 }
 [data-tema="dinero"] {
-  --acento: #484453; --acento-pulsado: #232128; --acento-texto: #232128; --acento-suave: #ECEBF1; --acento-borde: #D6D4DE;
-  --serie-1: #3A7BD5; --serie-2: #0E9C8C; --serie-3: #B97A00; --serie-4: #7A52C7; --serie-5: #E0218A;
+  --acento: #2B5FA8; --acento-pulsado: #224C87; --acento-texto: #224C87; --acento-suave: #E6EEF8; --acento-borde: #C9D8EE;
+  --serie-1: #2B5FA8; --serie-2: #0E9C8C; --serie-3: #B97A00; --serie-4: #7A52C7; --serie-5: #E0218A;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
