@@ -30,12 +30,14 @@
   --info: #40DBE6;      --info-texto: #1C7C8A;    --info-fondo: #E2F9FA;
   --error: #D92D20;     --error-texto: #B42318;   --error-fondo: #FDECEA;
 
-  /* Series de gráficos, en este orden */
-  --serie-1: #FF069C;
-  --serie-2: #484453;
-  --serie-3: #40DBE6;
-  --serie-4: #F8DD6B;
-  --serie-5: #9BA4BF;
+  /* Series de gráficos, en este orden y sin saltarse ninguno. Validadas para daltonismo
+     entre series vecinas y con contraste de 3 a 1 sobre blanco. Con más de cinco series, agrupar en "Otros". */
+  --serie-1: #E0218A;  /* rosa */
+  --serie-2: #3A7BD5;  /* azul */
+  --serie-3: #0E9C8C;  /* verde azulado */
+  --serie-4: #B97A00;  /* ámbar */
+  --serie-5: #7A52C7;  /* morado */
+  --serie-otros: #9BA4BF;
 
   /* Letra */
   --letra: "Avenir Next", "Nunito Sans", -apple-system, system-ui, sans-serif;
@@ -72,6 +74,11 @@ a:hover { color: var(--rosa-pulsado); }
 small, .secundario { color: var(--gris-600); font-size: var(--t-s); }
 .etiqueta-seccion { font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gris-600); }
 .fecha { font-size: var(--t-xs); color: var(--gris-600); }
+
+/* Regla del rosa: como mucho un elemento rosa por pantalla que pida atención
+   (el círculo de un botón, la cifra que importa, la serie principal). El resto, tinta y grises.
+   En páginas con muchas cifras, el rosa marca solo lo que cambia una decisión. */
+.destacado { color: var(--rosa-texto); }
 
 /* Página */
 .pagina { max-width: 1040px; margin: 0 auto; padding: var(--e-7) var(--e-5); }
@@ -144,7 +151,8 @@ small, .secundario { color: var(--gris-600); font-size: var(--t-s); }
 
 /* Barra de progreso */
 .progreso { height: 8px; background: var(--gris-200); border-radius: var(--r-pastilla); overflow: hidden; }
-.progreso > span { display: block; height: 100%; background: var(--rosa); border-radius: var(--r-pastilla); }
+.progreso > span { display: block; height: 100%; background: var(--tinta); border-radius: var(--r-pastilla); }
+.progreso-rosa > span { background: var(--rosa); }
 
 hr { border: 0; border-top: 1px solid var(--gris-200); margin: var(--e-6) 0; }
 
